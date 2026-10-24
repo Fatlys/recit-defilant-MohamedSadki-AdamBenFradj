@@ -1,78 +1,117 @@
-# Cahier de charges : [Titre du récit]
 
-**Équipe** : [Prénom Nom], [Prénom Nom]
-**Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
-**Brainstorm** : [lien FigJam, ou lien vers les photos dans `documentation/brainstorm/`]
-**Storyboard Figma** : [lien]
+# Cahier des charges : Le Dernier Visiteur
+
+**Équipe** : Ali Sadki, Adam Ben Farjd  
+**Thème** : Creepypasta  
+**Brainstorm** : [Lien FigJam à ajouter]  
+**Storyboard Figma** : [Lien à ajouter]  
 **Storyboard PDF** : [documentation/storyboard.pdf](storyboard.pdf)
+
+---
 
 ## 1. Le concept
 
-[En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
+*Le Dernier Visiteur* est un récit d'horreur interactif qui raconte l'histoire de trois amis qui décident d'explorer un ancien hôpital psychiatrique abandonné. Pendant leur exploration, ils découvrent une mystérieuse créature appelée **Le Veilleur**, qui semble exister différemment pour chaque personne et qui se rapproche lorsqu'on cesse de la regarder.
 
-**En une phrase** : [votre récit résumé en une seule phrase]
+Les amis découvrent qu'il est possible de faire disparaître la créature en lui montrant une photographie d'elle-même. Cependant, ils n'ont pas assez de papier photo pour éliminer toutes les apparitions du monstre et doivent trouver un moyen de s'échapper.
+
+Le but est de créer une ambiance inquiétante et de faire ressentir au visiteur de la peur et du suspense grâce aux animations liées au défilement. Ce récit s'adresse principalement aux adolescents et aux jeunes adultes qui aiment les creepypastas et les histoires d'horreur.
+
+**En une phrase** : Trois amis explorent un hôpital abandonné et découvrent une créature qui se rapproche lorsqu'on cesse de la regarder, les forçant à trouver un moyen de survivre.
+
+---
 
 ## 2. Le storyboard
 
-[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
+**Lien Figma** : [À ajouter]
+
+Le récit commence avec l'arrivée de trois amis devant un hôpital abandonné. Ils prennent des photographies et découvrent une étrange silhouette qui semble se rapprocher sur chaque image. En explorant une chambre, ils trouvent des informations sur la créature, puis un ancien enregistrement de surveillance.
+
+Le point culminant se produit lorsqu'un des amis détourne les yeux de l'enregistrement, provoquant la disparition du monstre de son écran et son apparition dans la pièce. Les amis découvrent ensuite qu'une photographie peut faire disparaître une apparition du monstre.
+
+L'histoire se termine par la fuite des trois amis hors de l'hôpital. Une fois à l'extérieur, ils réalisent que les monstres ne peuvent pas dépasser les limites du bâtiment. Le récit se termine par un zoom progressif sur une silhouette qui les observe depuis une fenêtre, suivi d'un écran noir.
+
+---
 
 ## 3. Les chapitres
 
-6 à 8 chapitres, environ 100 à 250 mots chacun. Au plus 1 animation signature par chapitre, et au plus 2 sections épinglées dans tout le récit.
+Le récit sera composé de **7 chapitres**, contenant chacun environ **100 à 250 mots** et une animation principale liée au défilement.
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | [Ex. La forêt s'éveille] | [Ex. On découvre le lieu, au lever du jour] | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [Prénom] |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
+| 1 | L'hôpital oublié | Trois amis arrivent devant un ancien hôpital psychiatrique abandonné et décident d'y entrer. | L'hôpital apparaît progressivement à travers le brouillard. | CSS au défilement | Hôpital, brouillard PNG | Ali |
+| 2 | Les photographies | Les amis prennent des photos de l'hôpital. En les regardant, ils remarquent une silhouette qui se rapproche sur chaque photographie. | Les photographies se succèdent et le monstre apparaît de plus en plus proche. | GSAP + ScrollTrigger | Photographies, monstre PNG | Adam |
+| 3 | La chambre 17 | Les amis découvrent une chambre contenant des messages et des informations sur Le Veilleur. | Les messages inquiétants apparaissent progressivement sur les murs. | IntersectionObserver | Chambre abandonnée, textes | Ali |
+| 4 | L'enregistrement | Les amis regardent une ancienne cassette de surveillance. L'un d'eux détourne les yeux et le monstre disparaît de son enregistrement. | Le monstre disparaît progressivement de l'écran de surveillance. | GSAP + ScrollTrigger | Écran de surveillance, monstre, effet VHS | Adam |
+| 5 | Le reflet interdit | Le monstre apparaît devant l'ami qui a détourné les yeux. Celui-ci le prend en photo et lui montre son image, ce qui fait disparaître son monstre. | Le monstre disparaît progressivement lorsqu'on lui montre sa photographie. | GSAP + ScrollTrigger | Monstre PNG, photographie, appareil photo | Ali |
+| 6 | La fuite | Les deux autres monstres sont toujours présents. Les amis n'ont plus de papier photo et doivent s'enfuir de l'hôpital. | Le décor défile rapidement pour simuler une course dans les couloirs. | CSS au défilement | Couloirs, portes, silhouettes | Adam |
+| 7 | Le dernier regard | Les trois amis réussissent à sortir. Ils découvrent que les monstres ne peuvent pas quitter l'hôpital. Une silhouette continue de les observer depuis une fenêtre. | La caméra zoome progressivement sur le monstre immobile derrière la fenêtre, puis l'écran devient noir. | GSAP + ScrollTrigger | Façade de l'hôpital, fenêtre, monstre PNG | Ali |
 
-Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
+### Vérification des techniques
+
+- **CSS au défilement** : chapitres 1 et 6.
+- **GSAP + ScrollTrigger** : chapitres 2, 4, 5 et 7.
+- **IntersectionObserver** : chapitre 3.
+
+
+
+---
 
 ## 4. La matrice de responsabilités
 
 | Élément | Responsable | Ce que ça comprend |
 |---|---|---|
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Média animable 1 : [format] | [Prénom] | Préparation et intégration |
-| Média animable 2 : [format] | [Prénom] | Préparation et intégration |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom] | |
-| *Fetch* externe et dataviz | [Prénom] | |
-| Chargement des chapitres (JSON) | [Prénom] | |
-| Structure commune (HTML, CSS de base, mise en page) | [Ensemble ou Prénom] | |
+| Chapitres 1, 3, 5 et 7 | Ali | Contenu, intégration et animations |
+| Chapitres 2, 4 et 6 | Adam | Contenu, intégration et animations |
+| Média animable 1 : PNG transparent | Adam | Préparation du monstre et de ses différentes apparitions |
+| Média animable 2 : séquence de photographies | Ali | Préparation des photographies et intégration |
+| Composant Vue : barre de progression | Adam | Barre indiquant la progression du visiteur dans les chapitres |
+| *Fetch* externe et dataviz | Ali | Récupération et visualisation de données liées aux disparitions de l'hôpital |
+| Chargement des chapitres (JSON) | Adam | Création du fichier JSON et affichage dynamique des chapitres |
+| Structure commune (HTML, CSS de base, mise en page) | Ensemble | Structure du site, couleurs, typographie et responsive |
+
+
+---
 
 ## 5. Le modèle de données
 
-Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
+Voici un exemple d'objet chapitre qui sera utilisé dans notre fichier JSON :
 
 ```json
 {
-  "id": 1,
-  "titre": "La forêt s'éveille",
-  "texte": "...",
+  "id": 4,
+  "titre": "L'enregistrement",
+  "texte": "Les trois amis découvrent une ancienne cassette de surveillance. Sur l'écran, une silhouette immobile les observe. L'un des amis détourne les yeux pendant quelques secondes. Lorsqu'il regarde à nouveau, le monstre a disparu de son enregistrement. Pourtant, les deux autres le voient toujours.",
+  "animation": "disparition",
+  "technique": "GSAP",
   "medias": [
-    { "type": "image", "src": "assets/images/foret-fond.webp", "alt": "..." }
+    {
+      "type": "image",
+      "src": "assets/images/surveillance.webp",
+      "alt": "Ancien écran de surveillance dans l'hôpital"
+    },
+    {
+      "type": "image",
+      "src": "assets/images/veilleur.png",
+      "alt": "Silhouette du Veilleur sur l'enregistrement"
+    }
   ]
 }
 ```
 
-[Ajoutez ou retirez des propriétés selon vos besoins, et expliquez en 1 ou 2 phrases vos choix.]
+Les propriétés `animation` et `technique` permettent d'identifier l'effet à appliquer à chaque chapitre. Le tableau `medias` permet de charger les images nécessaires et de séparer le contenu de sa mise en page.
+
+---
 
 ## 6. La dataviz
 
-L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
+- **Chapitre** : 3 — La chambre 17
+- **La question** : Combien de personnes ont disparu dans l'hôpital au fil des années ?
+- **Genre de données souhaitées** : Le nombre de disparitions par année dans l'hôpital.
+- **La forme imaginée** : Un graphique à barres qui apparaît progressivement au défilement.
+- **Ce qu'elles racontent dans le récit** : Les trois amis découvrent des archives montrant que 17 personnes ont mystérieusement disparu dans l'hôpital. Le graphique permet de montrer que les disparitions sont devenues de plus en plus fréquentes avant la fermeture de l'établissement.
+- **Pistes d'API** : À déterminer.
 
-- **Chapitre** : [numéro]
-- **La question** à laquelle le moment répond : [ex. combien de fois la Terre a-t-elle tremblé cette semaine?]
-- **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
-- **La forme imaginée** : [chiffre géant / une unité par donnée / barres / échelle / ligne du temps / autre]
-- **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases : la chute]
-- **Pistes d'API, si vous en avez trouvé** : [facultatif]
 
 ## 7. L'inventaire des médias
 
@@ -87,11 +126,12 @@ Médias animables choisis :
 
 ## 8. Les choix technologiques
 
-[Pour chaque outil, 1 ou 2 phrases : pourquoi lui, pour ce projet.]
+- **GSAP + ScrollTrigger** : Nous allons utiliser GSAP et ScrollTrigger pour créer des animations liées au défilement, comme le rapprochement du monstre, les apparitions et les effets de zoom.
 
-- **GSAP + ScrollTrigger** : [...]
-- **Vue.js (CDN)** : [...]
-- **Hébergement** : [...]
+- **Vue.js (CDN)** : Nous allons utiliser Vue.js pour gérer les chapitres, afficher leur contenu à partir d'un fichier JSON et créer une barre de progression.
+
+- **Hébergement** : Nous allons utiliser GitHub Pages pour héberger notre site gratuitement et le rendre accessible en ligne.
+
 - **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : [...]
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
@@ -103,6 +143,11 @@ Médias animables choisis :
 | 4 nov. | | |
 | 11 nov. | | |
 
+
 ## 10. Les risques et le plan B
 
-[2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
+- **Animations trop complexes** : Si certaines animations avec GSAP prennent trop de temps, nous allons les simplifier en utilisant des effets de zoom, d'opacité ou de déplacement.
+
+- **Création des médias** : Si la préparation des images du monstre et des décors prend trop de temps, nous allons réutiliser certains éléments visuels dans plusieurs chapitres.
+
+- **Dataviz et API** : Si l'intégration de l'API ou du graphique pose problème, nous allons simplifier la visualisation en affichant seulement quelques données importantes.
