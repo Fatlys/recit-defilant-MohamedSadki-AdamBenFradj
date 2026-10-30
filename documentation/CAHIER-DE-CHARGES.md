@@ -11,7 +11,7 @@
 
 ## 1. Le concept
 
-*Le Dernier Visiteur* est un récit d'horreur interactif qui raconte l'histoire de trois amis qui décident d'explorer un ancien hôpital psychiatrique abandonné. Pendant leur exploration, ils découvrent une mystérieuse créature appelée **Le Veilleur**, qui semble exister différemment pour chaque personne et qui se rapproche lorsqu'on cesse de la regarder.
+*Le Dernier Visiteur* est un récit d'horreur interactif qui raconte l'histoire de deux amis qui décident d'explorer un ancien hôpital psychiatrique abandonné. Pendant leur exploration, ils découvrent une mystérieuse créature appelée **Le Veilleur**, qui semble exister différemment pour chaque personne et qui se rapproche lorsqu'on cesse de la regarder.
 
 Les amis découvrent qu'il est possible de faire disparaître la créature en lui montrant une photographie d'elle-même. Cependant, ils n'ont pas assez de papier photo pour éliminer toutes les apparitions du monstre et doivent trouver un moyen de s'échapper.
 
