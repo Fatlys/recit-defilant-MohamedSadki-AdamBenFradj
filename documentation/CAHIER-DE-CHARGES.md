@@ -45,7 +45,7 @@ Le récit sera composé de **7 chapitres**, contenant chacun environ **100 à 25
 | 4 | L'enregistrement | Les amis regardent une ancienne cassette de surveillance. L'un d'eux détourne les yeux et le monstre disparaît de son enregistrement. | Le monstre disparaît progressivement de l'écran de surveillance. | GSAP + ScrollTrigger | Écran de surveillance, monstre, effet VHS | Adam |
 | 5 | Le reflet interdit | Le monstre apparaît devant l'ami qui a détourné les yeux. Celui-ci le prend en photo et lui montre son image, ce qui fait disparaître son monstre. | Le monstre disparaît progressivement lorsqu'on lui montre sa photographie. | GSAP + ScrollTrigger | Monstre PNG, photographie, appareil photo | Ali |
 | 6 | La fuite | Les deux autres monstres sont toujours présents. Les amis n'ont plus de papier photo et doivent s'enfuir de l'hôpital. | Le décor défile rapidement pour simuler une course dans les couloirs. | CSS au défilement | Couloirs, portes, silhouettes | Adam |
-| 7 | Le dernier regard | Les trois amis réussissent à sortir. Ils découvrent que les monstres ne peuvent pas quitter l'hôpital. Une silhouette continue de les observer depuis une fenêtre. | La caméra zoome progressivement sur le monstre immobile derrière la fenêtre, puis l'écran devient noir. | GSAP + ScrollTrigger | Façade de l'hôpital, fenêtre, monstre PNG | Ali |
+| 7 | Le dernier regard | Les trois amis réussissent à sortir. Ils découvrent que les monstres ne peuvent pas quitter l'hôpital. Une silhouette continue de les observer depuis une fenêtre. | La caméra zoome progressivement sur le monstre immobile derrière la fenêtre, puis l'écran devient noir. | GSAP + ScrollTrigger | Façade de l'hôpital, fenêtre, monstre PNG | Ali - Adam |
 
 ### Vérification des techniques
 
@@ -62,13 +62,14 @@ Le récit sera composé de **7 chapitres**, contenant chacun environ **100 à 25
 | Élément | Responsable | Ce que ça comprend |
 |---|---|---|
 | Chapitres 1, 3, 5 et 7 | Ali | Contenu, intégration et animations |
-| Chapitres 2, 4 et 6 | Adam | Contenu, intégration et animations |
+| Chapitres 2, 4 et 6 et 7| Adam | Contenu, intégration et animations |
 | Média animable 1 : PNG transparent | Adam | Préparation du monstre et de ses différentes apparitions |
 | Média animable 2 : séquence de photographies | Ali | Préparation des photographies et intégration |
 | Composant Vue : barre de progression | Adam | Barre indiquant la progression du visiteur dans les chapitres |
 | *Fetch* externe et dataviz | Ali | Récupération et visualisation de données liées aux disparitions de l'hôpital |
 | Chargement des chapitres (JSON) | Adam | Création du fichier JSON et affichage dynamique des chapitres |
 | Structure commune (HTML, CSS de base, mise en page) | Ensemble | Structure du site, couleurs, typographie et responsive |
+| Extension GSAP : [ScrambleText], chapitre [1] | [Ali] | On va utiliser l'effet pour le nom du chapitre  |
 
 
 ---
