@@ -30,3 +30,29 @@ La principale difficulté était de se protéger sur une idée comme sa et de bi
 ### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
 
 On a fait nous même notre histoire et nos chapitre pour le cahier de charges et on a utiliser l'IA pour générer les images pour le storyboard
+
+
+# Question Bloc 2
+
+### 1:  Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+
+J'ai fait l'arborescence de notre Project donc : les dossiers, index.html, style.css et ses @import, main.js et ses import, un fichier CSS et un fichier JS par chapitre et data.json contient un objet par chapitre
+
+### 2:  Quelle a été ma principale difficulté et comment je l'ai surmontée?
+
+La principale difficulté était 
+ 
+ 
+### 3:  Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+ J'ai appris plus sur GSAP et ScrollTrigger 
+ 
+### 4:  Quelle est ma prochaine étape concrète?
+
+ Faire ma première animation test GSAP dans un de ses chapitres au chargement de la page
+ 
+### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+
+J'ai utiliser l'Ia pour ce Bloc la 
+
+
