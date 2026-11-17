@@ -1,0 +1,83 @@
+
+/* CHAPITRE 1 */
+
+/* Couleur derrière les images */
+#hopital-oublie {
+  background: #050a11;
+}
+
+/* Hôpital */
+.hopital-ch01 {
+  width: 75%;
+  left: 12%;
+  bottom: 15%;
+  z-index: 1;
+}
+
+/* Sol */
+.sol-ch01 {
+  width: 100%;
+  bottom: 0;
+  z-index: 2;
+}
+
+/* Arbre gauche */
+.arbre-gauche-ch01 {
+  width: 43%;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
+/* Arbre droit */
+.arbre-droit-ch01 {
+  width: 41%;
+  top: 0;
+  right: 0;
+  z-index: 3;
+}
+
+/* Adam */
+.adam-ch01 {
+  width: 42%;
+  right: 9%;
+  bottom: -1%;
+  z-index: 4;
+}
+
+/* Ali */
+.ali-ch01 {
+  width: 38%;
+  left: 7%;
+  bottom: -3%;
+  z-index: 5;
+}
+
+
+/* CHAPITRE 1 - SCÈNE 2 */
+
+/* Fond de la scène */
+#scene2-ch01 {
+  background: #050a11;
+}
+
+/* Position d'Ali */
+.ali-scene2 {
+  width: 41%;
+  left: 7%;
+  bottom: -1%;
+  z-index: 4;
+}
+
+/* Position d'Adam */
+.adam-scene2 {
+  width: 42%;
+  right: 9%;
+  bottom: -2%;
+  z-index: 4;
+}
+
+/* Boîte cachée au départ */
+.dialogue-scene2 {
+  opacity: 0;
+}
