@@ -6,6 +6,8 @@
 /* Enleve les marges de la page */
 body {
   margin: 0;
+  background: #000; /* Même fond noir entre les chapitres */
+  color: white;
 }
 
 /* PC + TÉLÉPHONE */
