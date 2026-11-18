@@ -1,0 +1,72 @@
+/* CHAPITRE 3 */
+
+/* Écran noir d'introduction */
+.intro-ch03 {
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Numéro du chapitre */
+.intro-ch03 p {
+  font-size: 40px;
+  letter-spacing: 5px;
+  color: #aaa;
+}
+
+/* Titre du chapitre */
+.intro-ch03 h1 {
+  font-size: clamp(45px, 7vw, 90px);
+  font-weight: normal;
+}
+
+/* Couleur derrière les deux scènes */
+#chambre-17, #scene2-ch03 {
+  background: #050a11;
+}
+
+/* Numéro 17 sur la porte */
+.numero-ch03 {
+  width: 17.6%;
+  left: 56.3%;
+  top: 17.7%;
+  z-index: 2;
+}
+
+/* Personnages de la scène 1 */
+.adam-ch03 {
+  width: 36%;
+  left: 2%;
+  bottom: -3%;
+  z-index: 3;
+}
+
+.ali-ch03 {
+  width: 35%;
+  right: 2%;
+  bottom: -3%;
+  z-index: 4;
+}
+
+/* Adam dans la chambre, avec sa lampe */
+.adam-scene2-ch03 {
+  width: 40%;
+  left: 6%;
+  bottom: -3%;
+  z-index: 3;
+}
+
+/* Les dialogues apparaissent après les personnages */
+.dialogue-scene1-ch03, .dialogue-scene2-ch03 {
+  opacity: 0;
+}
+
+/* TÉLÉPHONE UNIQUEMENT */
+@media (max-width: 650px) {
+  .adam-ch03 { width: 52%; left: -9%; }
+  .ali-ch03 { width: 52%; right: -9%; }
+  .adam-scene2-ch03 { width: 58%; left: -7%; }
+}

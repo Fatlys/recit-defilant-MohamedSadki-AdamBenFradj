@@ -44,7 +44,7 @@
 /* SCÈNE 1 - personnages plus petits */
 .personnage-ch02 { position: absolute; bottom: -4%; transform-origin: center bottom; }
 .adam-ch02 { left: 10%; height: 66%; width: 30%; z-index: 2; }
-.ali-ch02 { right: 10%; height: 61%; width: 30%; z-index: 3; }
+.ali-ch02 { right: 10%; height: 64%; width: 30%; z-index: 3; }
 
 /* Les poses restent superposées */
 .pose-ch02 {
