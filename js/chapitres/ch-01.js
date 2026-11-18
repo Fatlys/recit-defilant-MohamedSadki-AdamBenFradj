@@ -1,6 +1,13 @@
 
 /* ANIMATIONS DU CHAPITRE 1 */
 
+// Appelée par main.js pendant la construction de la section.
+// Retourne le HTML du média de ce chapitre.
+export function createMedia(chapter) {
+  // Vos données : chapter.contenu (ex. chapter.contenu.sprite)
+  return `<div class="foret"></div>`;
+}
+
 export function animate(section) {
 
   // Cherche les éléments de la scène 1

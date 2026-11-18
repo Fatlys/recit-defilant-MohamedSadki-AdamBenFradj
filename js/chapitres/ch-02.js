@@ -1,5 +1,13 @@
 /* ANIMATIONS DU CHAPITRE 2 */
 
+// Appelée par main.js pendant la construction de la section.
+// Retourne le HTML du média de ce chapitre.
+export function createMedia(chapter) {
+  // Vos données : chapter.contenu (ex. chapter.contenu.sprite)
+  return `<div class="foret"></div>`;
+}
+
+
 export function animate(section) {
   // Cherche les éléments uniquement dans ce chapitre
   const q = gsap.utils.selector(section);
