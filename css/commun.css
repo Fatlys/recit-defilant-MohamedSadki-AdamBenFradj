@@ -108,3 +108,15 @@ body {
     font-size: 11px;
   }
 }
+
+/* Barre de progression — Ali */
+[v-cloak] { display: none; }
+.progression {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: #b91c2c;
+  transform-origin: left;
+  z-index: 100;
+  pointer-events: none;
+}
