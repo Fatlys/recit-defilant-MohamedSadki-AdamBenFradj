@@ -1,12 +1,17 @@
-/* JavaScript principal : transition vers la phase 2 */
+/* Charge les chapitres depuis data.json : phase 2 */
 import * as ch01 from "./chapitres/ch-01.js";
 import * as ch02 from "./chapitres/ch-02.js";
 import * as ch03 from "./chapitres/ch-03.js";
+import * as ch04 from "./chapitres/ch-04.js";
+import * as ch05 from "./chapitres/ch-05.js";
+import * as ch06 from "./chapitres/ch-06.js";
+import * as ch07 from "./chapitres/ch-07.js";
 import { createProgressBar } from "./progression.js";
 
 gsap.registerPlugin(ScrollTrigger);
+const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06, ch07];
 
-// Construit un chapitre à partir du JSON
+// Une section par chapitre
 function createChapter(chapter, module) {
   return `<section class="chapitre" id="${chapter.id}">${module.createMedia(chapter)}</section>`;
 }
@@ -14,22 +19,19 @@ function createChapter(chapter, module) {
 async function init() {
   const response = await fetch("data/data.json");
   const chapters = await response.json();
+  const recit = document.querySelector("#recit");
 
-  // Chapitres Ali : HTML dynamique
-  document.querySelector("#emplacement-ch01").outerHTML = createChapter(chapters[0], ch01);
-  document.querySelector("#emplacement-ch03").outerHTML = createChapter(chapters[2], ch03);
-
-  // Chapitres à venir : titres seulement
-  document.querySelector("#chapitres-a-venir").outerHTML = chapters.slice(3).map((chapter) =>
-    `<section class="chapitre" id="${chapter.id}"><h2>${chapter.titre}</h2></section>`
+  // Place tout le HTML avant de lancer les animations
+  recit.innerHTML = chapters.map((chapter, index) =>
+    createChapter(chapter, chapterModules[index])
   ).join("");
 
-  // Le chapitre 2 statique Adam
-  ch01.animate(document.querySelector("#hopital-oublie"), chapters[0]);
-  ch02.animate(document.querySelector("#photographies"));
-  ch03.animate(document.querySelector("#chambre-17"), chapters[2]);
-  createProgressBar();
+  chapters.forEach((chapter, index) => {
+    chapterModules[index].animate(document.querySelector("#" + chapter.id), chapter);
+  });
+
   ScrollTrigger.refresh();
+  createProgressBar();
 }
 
 init();

@@ -1,0 +1,44 @@
+/* CHAPITRE 4 : PC + téléphone */
+
+/* La cassette est posée sur le bureau */
+.cassette-ch04 { width: 27%; left: 36%; top: 35%; z-index: 2; }
+/* La main vient du bas à gauche */
+.main-ch04 { width: 48%; left: 1%; top: 30%; z-index: 3; }
+
+/* Le monstre est dans l'écran du poste de surveillance */
+.monstre-ecran-ch04 { height: 14%; left: 52%; top: 34%; z-index: 2; }
+/* Adam à gauche, Ali à droite */
+.adam-ecran-ch04 { height: 72%; left: -2%; bottom: -8%; z-index: 3; }
+.ali-ecran-ch04 { width: 36%; right: -2%; bottom: -8%; z-index: 3; }
+.ali-ecran-ch04 img { display: block; width: 100%; }
+.ali-tourne-ch04 { position: absolute; inset: 0; opacity: 0; }
+
+/* Split screen : même cadrage dans les deux cases */
+.split-ch04 {
+  position: absolute; inset: 0; display: grid;
+  grid-template-columns: 1fr 1fr; align-items: center; align-content: center;
+  background: black; opacity: 0; z-index: 5;
+}
+.pov-ch04 { position: relative; aspect-ratio: 16 / 9; overflow: clip; }
+.pov-ch04 .fond { position: absolute; }
+.monstre-pov-ch04 { height: 24%; left: 47%; bottom: 37%; }
+.pov-ch04 p {
+  position: absolute; top: 0; left: 0; right: 0; margin: 0;
+  padding: 0.5rem; text-align: center; background: rgb(0 0 0 / 0.8);
+  font-family: "Courier New", monospace; font-weight: bold;
+}
+.pov-ch04 + .pov-ch04 { border-left: 2px solid black; }
+
+/* TÉLÉPHONE : les points de vue sont l'un au-dessus de l'autre */
+@media (max-width: 650px) {
+  .split-ch04 { grid-template-columns: 1fr; bottom: 175px; justify-items: center; }
+  .pov-ch04 { width: min(100%, 45vh); aspect-ratio: 16 / 9; }
+  .pov-ch04 + .pov-ch04 { border-left: 0; border-top: 2px solid black; }
+  .pov-ch04 p { font-size: 11px; padding: 3px; }
+  .pov-ch04 .fond { object-fit: cover; object-position: center; }
+}
+/* Sans animation, montre la comparaison finale */
+@media (prefers-reduced-motion: reduce) {
+  .main-ch04 { display: none; }
+  .split-ch04 { opacity: 1; position: relative; inset: auto; width: 100%; }
+}

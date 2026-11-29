@@ -120,3 +120,76 @@ body {
   z-index: 100;
   pointer-events: none;
 }
+
+/* INTRODUCTIONS COMMUNES : chapitres 4 à 7 */
+.intro-recit {
+  min-height: 100vh;
+  background: black;
+  color: white;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.intro-recit p { font-size: 40px; letter-spacing: 5px; color: #aaa; }
+.intro-recit h2 { font-size: clamp(45px, 7vw, 90px); font-weight: normal; margin: 0.67em 0; }
+
+/* CSS au défilement : le titre s'efface quand l'écran noir sort */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes titre-sortie {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    .titre-intro-recit {
+      animation: titre-sortie linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+/* PC : garde le cadrage 16:9 des nouveaux décors */
+.scene-recit { background: black; }
+.images-recit { width: min(100%, 177.78vh); }
+.images-recit .fond { inset: 0; }
+.dialogue-recit { max-width: 1050px; pointer-events: none; }
+.dialogue-recit .texte { font-size: clamp(14px, 1.8vw, 24px); }
+.dialogue-recit .nom { font-size: clamp(16px, 2vw, 28px); }
+
+/* Voiles noirs pour les transitions */
+.voile-recit { position: absolute; inset: 0; background: black; z-index: 20; pointer-events: none; }
+.voile-debut-recit { opacity: 1; }
+.voile-fin-recit { opacity: 0; }
+
+/* TÉLÉPHONE : décor entier, boîte lisible en dessous */
+@media (max-width: 650px) {
+  .intro-recit p { font-size: 26px; }
+  .intro-recit h2 { font-size: clamp(32px, 8vw, 45px); }
+  .scene-recit { place-items: center; }
+  .images-recit { width: 100%; margin-bottom: 110px; }
+  .dialogue-recit {
+    width: 92%; height: 132px; bottom: 8%;
+    background: #101010; border: 2px solid #bbb;
+    aspect-ratio: auto;
+  }
+  .dialogue-recit .box-image { display: none; }
+  .dialogue-recit .nom { top: -16px; left: 4%; width: 34%; height: auto; padding: 5px; background: #101010; border: 2px solid #bbb; font-size: 14px; }
+  .dialogue-recit .texte { top: 27%; font-size: 15px; line-height: 1.3; }
+}
+
+/* Sans animations : toutes les répliques restent lisibles */
+@media (prefers-reduced-motion: reduce) {
+  .scene-recit, #hopital-oublie .scene, #chambre-17 .scene { height: auto; overflow: visible; }
+  .scene-recit .images, #hopital-oublie .images, #chambre-17 .images { margin: 0; width: 100%; }
+  .dialogue-recit, #hopital-oublie .dialogue, #chambre-17 .dialogue {
+    position: relative; left: auto; bottom: auto; transform: none;
+    width: 88%; height: auto; aspect-ratio: auto; margin: 1rem auto;
+    padding: 1rem; background: #101010; border: 1px solid #aaa; opacity: 1;
+  }
+  .dialogue-recit .box-image, #hopital-oublie .box-image, #chambre-17 .box-image { display: none; }
+  .dialogue-recit .replique, #hopital-oublie .replique, #chambre-17 .replique { position: relative; opacity: 1; margin-bottom: 1rem; }
+  .dialogue-recit .nom, .dialogue-recit .texte, #hopital-oublie .nom, #hopital-oublie .texte, #chambre-17 .nom, #chambre-17 .texte {
+    position: static; display: block; width: auto; height: auto; padding: 0; border: 0; font-size: 16px;
+  }
+  .voile-recit { display: none; }
+}
