@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -9,9 +10,35 @@
 </head>
 
 <body>
-  <div id="barre-progression" v-cloak>
-    <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
+
+  <!-- Navigateur de chapitres -->
+  <div id="navigation" v-cloak>
+    <nav class="chapitres-nav" aria-label="Navigation des chapitres">
+      <ol>
+        <li v-for="(chapter, index) in chapters" :key="chapter.id">
+
+          <!-- Lien vers le chapitre -->
+          <a :href="'#' + chapter.id"
+             :class="{ actif: index === activeChapterIndex }"
+             :aria-label="chapter.titre"
+             @click.prevent="goTo(chapter.id)">
+
+            {{ index + 1 }}.
+            <span class="nav-titre">{{ chapter.titre }}</span>
+
+          </a>
+        </li>
+      </ol>
+    </nav>
   </div>
+
+  <!-- Barre de progression -->
+  <div id="barre-progression" v-cloak>
+    <div class="progression"
+         :style="{ transform: 'scaleX(' + progress + ')' }">
+    </div>
+  </div>
+
   <!-- Les chapitres sont ajoutés par main.js -->
   <main id="recit"></main>
 
@@ -28,5 +55,4 @@
   <script type="module" src="js/main.js"></script>
 
 </body>
-
 </html>

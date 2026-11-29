@@ -193,3 +193,81 @@ body {
   }
   .voile-recit { display: none; }
 }
+
+
+/* NAVIGATEUR DE CHAPITRES */
+
+/* PC : menu à droite de l'écran */
+.chapitres-nav {
+  position: fixed;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  background: rgb(0 0 0 / 0.85);
+  padding: 15px;
+  border: 1px solid #555;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  z-index: 50;
+}
+
+/* Liste des chapitres */
+.chapitres-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Espace entre les chapitres */
+.chapitres-nav li {
+  margin: 10px 0;
+}
+
+/* Couleur des liens */
+.chapitres-nav a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Chapitre actif en rouge */
+.chapitres-nav a.actif {
+  color: #FF2B47;
+  font-weight: bold;
+}
+
+
+/* TÉLÉPHONE UNIQUEMENT */
+@media (max-width: 650px) {
+
+  /* Menu en haut de l'écran */
+  .chapitres-nav {
+    top: 12px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  /* Chapitres côte à côte */
+  .chapitres-nav ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .chapitres-nav li {
+    margin: 0;
+  }
+
+  /* Cache les titres des chapitres */
+  .nav-titre {
+    display: none;
+  }
+
+  /* Affiche seulement le titre du chapitre actif */
+  .chapitres-nav a.actif .nav-titre {
+    display: inline;
+  }
+}
