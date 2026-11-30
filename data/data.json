@@ -64,8 +64,71 @@
     "numero": 2,
     "titre": "Les photographies",
     "responsable": "Adam",
-    "texte": [],
-    "contenu": {}
+    "texte": [
+      [
+        {
+          "nom": "Adam",
+          "texte": "Ce couloir n'en finit pas. Je vais prendre une photo avant qu'on avance, juste pour avoir une preuve qu'on est vraiment entrés ici."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Vas-y, mais fais vite. Il y a un drôle de bruit derrière cette porte, et la lumière n'arrête pas de trembler."
+        },
+        {
+          "nom": "Adam",
+          "texte": "Bouge pas... Je veux cadrer jusqu'au fond. On dirait presque que quelque chose se tient dans l'ombre."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Tu l'as ? Regarde la photo. Moi, je n'ai rien vu bouger, mais j'ai senti un courant d'air juste à côté de nous."
+        },
+        {
+          "nom": "Adam",
+          "texte": "Attends... Laisse-moi une seconde. Sur le papier, le fond du couloir n'a pas du tout la même apparence."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Qu'est-ce que tu racontes ? Montre-moi ça. Et surtout, ne reste pas planté ici."
+        }
+      ],
+      [
+        {
+          "nom": "Adam",
+          "texte": "Attends... Il était beaucoup plus loin sur la première photo ! Regarde celle-là... Il s'est rapproché."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Mais... comment c'est possible ? On n'a vu personne avancer dans le couloir !"
+        }
+      ]
+    ],
+    "contenu": {
+      "scenes": [
+        {
+          "images": [
+            "assets/images/ch-02/couloir_hopital-chapitre2.png",
+            "assets/images/ch-02/adam-chapitre2_sanscamera.png",
+            "assets/images/ch-02/adam-chapitre2_camera.png",
+            "assets/images/ch-02/adam-chapitre2_regardephoto.png",
+            "assets/images/ch-02/ali-chapitre2_regarde.png",
+            "assets/images/ch-02/ali-chapitre2_interoge.png",
+            "assets/images/ch-02/box-dialogue.png"
+          ]
+        },
+        {
+          "images": [
+            "assets/images/ch-02/couloir_hopital-chapitre2.png",
+            "assets/images/ch-02/adam_inquiet-chapitre2-scene2.png",
+            "assets/images/ch-02/ali_inquiet-chapitre2-scene2.png",
+            "assets/images/ch-02/monstre_loin-chapitre2-scene2.png",
+            "assets/images/ch-02/monstre_proche-chapitre2-scene2.png",
+            "assets/images/ch-02/monstre_tresproche-chapitre2-scene2.png",
+            "assets/images/ch-02/cadre_polaroid-chapitre2-scene2.png",
+            "assets/images/ch-02/box-dialogue.png"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "chambre-17",
@@ -124,8 +187,75 @@
     "numero": 4,
     "titre": "L'enregistrement",
     "responsable": "Adam",
-    "texte": [],
-    "contenu": {}
+    "texte": [
+      [
+        {
+          "nom": "Ali",
+          "texte": "Attends… c’est quoi cette cassette ?"
+        },
+        {
+          "nom": "Adam",
+          "texte": "On dirait un vieil enregistrement de surveillance."
+        },
+        {
+          "nom": "Ali",
+          "texte": "On devrait regarder ce qu’il y a dessus."
+        },
+        {
+          "nom": "Adam",
+          "texte": "Ouais… peut-être qu’on va enfin comprendre."
+        }
+      ],
+      [
+        {
+          "nom": "Adam",
+          "texte": "Attends… regarde au fond du couloir. Tu vois ça ?"
+        },
+        {
+          "nom": "Ali",
+          "texte": "Ouais… c’est quoi cette chose ?"
+        },
+        {
+          "nom": "Ali",
+          "texte": "Attends… il est passé où ? Je le vois plus !"
+        },
+        {
+          "nom": "Adam",
+          "texte": "Comment ça, tu le vois plus ? Il est juste là !"
+        },
+        {
+          "nom": "Ali",
+          "texte": "Mais… j’ai juste détourné les yeux une seconde !"
+        },
+        {
+          "nom": "Adam",
+          "texte": "Moi, j’ai jamais arrêté de regarder…"
+        }
+      ]
+    ],
+    "contenu": {
+      "scenes": [
+        {
+          "images": [
+            "assets/images/ch-04/bureau_chapitre4.png",
+            "assets/images/ch-04/cassette_chapitre4.png",
+            "assets/images/ch-04/main_chapitre4.png",
+            "assets/images/ch-01/box-dialogue.png"
+          ]
+        },
+        {
+          "images": [
+            "assets/images/ch-04/poste_de_surveillance_chapitre4_scene2.png",
+            "assets/images/ch-04/couloir_chapitre4_scene2.png",
+            "assets/images/ch-04/monstre_chapitre4_scene2.png",
+            "assets/images/ch-04/adam_chapitre4_scene2.png",
+            "assets/images/ch-04/ali_chapitre4_scene2.png",
+            "assets/images/ch-04/ali_tete_tourne_chapitre4_scene2.png",
+            "assets/images/ch-01/box-dialogue.png"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "reflet-interdit",
@@ -140,15 +270,86 @@
     "numero": 6,
     "titre": "La fuite",
     "responsable": "Adam",
-    "texte": [],
-    "contenu": {}
+    "texte": [
+      [
+        {
+          "nom": "Adam",
+          "texte": "Il est toujours là… je le vois encore sur l’enregistrement !"
+        },
+        {
+          "nom": "Ali",
+          "texte": "Et on n’a même plus de papier photo pour vérifier !"
+        },
+        {
+          "nom": "Ali",
+          "texte": "Adam, on peut plus rester ici !"
+        },
+        {
+          "nom": "Adam",
+          "texte": "Je sais ! COURS !"
+        }
+      ]
+    ],
+    "contenu": {
+      "scenes": [
+        {
+          "images": [
+            "assets/images/ch-06/couloir_chapitre6.png",
+            "assets/images/ch-06/monstre_chapitre6.png",
+            "assets/images/ch-06/adam_chapitre6.png",
+            "assets/images/ch-06/ali_chapitre6.png",
+            "assets/images/ch-01/box-dialogue.png"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "dernier-regard",
     "numero": 7,
     "titre": "Le dernier regard",
     "responsable": "Ali - Adam",
-    "texte": [],
-    "contenu": {}
+    "texte": [
+      [
+        {
+          "nom": "Ali",
+          "texte": "On a réussi… on est enfin dehors."
+        },
+        {
+          "nom": "Adam",
+          "texte": "Ouais… et cette chose nous a pas suivis."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Attends… ça veut dire qu’elle peut pas sortir de l’hôpital ?"
+        },
+        {
+          "nom": "Adam",
+          "texte": "On dirait bien…"
+        },
+        {
+          "nom": "Ali",
+          "texte": "Adam… regarde la fenêtre."
+        },
+        {
+          "nom": "Adam",
+          "texte": "..."
+        }
+      ]
+    ],
+    "contenu": {
+      "scenes": [
+        {
+          "images": [
+            "assets/images/ch-07/hopital_chapitre7.png",
+            "assets/images/ch-07/cloture_chapitre7.png",
+            "assets/images/ch-07/adam_chapitre7.png",
+            "assets/images/ch-07/ali_chapitre7.png",
+            "assets/images/ch-01/box-dialogue.png"
+          ]
+        }
+      ],
+      "fin": "Ils avaient quitté l’hôpital. Mais l’hôpital ne les avait pas oubliés."
+    }
   }
 ]

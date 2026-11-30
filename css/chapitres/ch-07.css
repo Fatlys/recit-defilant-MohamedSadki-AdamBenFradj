@@ -1,0 +1,30 @@
+/* CHAPITRE 7 : PC + téléphone */
+
+/* Le zoom est centré sur la fenêtre éclairée */
+.hopital-ch07 { transform-origin: 67% 33%; }
+/* La grille est une image séparée, devant l'hôpital */
+.cloture-ch07 { width: 100%; bottom: 0; left: 0; z-index: 2; }
+/* Les personnages restent devant la grille */
+.adam-ch07 { height: 65%; left: 6%; bottom: -9%; z-index: 3; }
+/* On retourne seulement l'image, pas le calque animé par GSAP */
+.ali-ch07 { height: 63%; aspect-ratio: 1086 / 1448; right: 6%; bottom: -9%; z-index: 3; }
+.ali-ch07 img { display: block; width: 100%; height: 100%; transform: scaleX(-1); }
+
+/* Écran final : écriture de jeu vidéo déjà utilisée au chapitre 2 */
+.fin-ch07 {
+  position: absolute; inset: 0; z-index: 21; background: black;
+  display: grid; place-content: center; text-align: center;
+  padding: 1.5rem; opacity: 0; font-family: "Courier New", monospace;
+}
+.fin-ch07 h2 { margin: 0; font-size: clamp(60px, 12vw, 150px); letter-spacing: 0.14em; }
+.fin-ch07 p { font-size: clamp(16px, 2.2vw, 28px); max-width: 650px; margin: 1.5rem auto; }
+
+/* TÉLÉPHONE */
+@media (max-width: 650px) {
+  .adam-ch07 { height: 64%; left: 3%; }
+  .ali-ch07 { height: 63%; right: 3%; }
+}
+/* Sans animation, la fin reste visible après les dialogues */
+@media (prefers-reduced-motion: reduce) {
+  .fin-ch07 { position: relative; opacity: 1; min-height: 65vh; width: 100%; box-sizing: border-box; }
+}

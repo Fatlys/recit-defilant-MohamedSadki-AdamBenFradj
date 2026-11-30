@@ -3,8 +3,124 @@
 // Appelée par main.js pendant la construction de la section.
 // Retourne le HTML du média de ce chapitre.
 export function createMedia(chapter) {
-  // Vos données : chapter.contenu (ex. chapter.contenu.sprite)
-  return `<div class="foret"></div>`;
+  const images1 = chapter.contenu.scenes[0].images;
+  const images2 = chapter.contenu.scenes[1].images;
+  return `
+<div class="intro-ch02">
+<div class="titre-intro-ch02">
+<p>CHAPITRE ${chapter.numero}</p>
+<h1>${chapter.titre}</h1>
+</div>
+</div>
+
+
+<!-- SCÈNE 1 : dans le couloir -->
+
+
+<div class="scene scene-ch02">
+<div class="images images-ch02">
+<!-- Même couloir pour les deux scènes -->
+<img alt="Couloir de l'hôpital abandonné" class="calque fond fond-couloir-ch02" src="${images1[0]}"/>
+<!-- Adam : les trois images sont au même endroit -->
+<div class="personnage-ch02 adam-ch02">
+<img alt="Adam, avec des tresses" class="pose-ch02 adam-sans-ch02" src="${images1[1]}"/>
+<img alt="" class="pose-ch02 adam-camera-ch02" src="${images1[2]}"/>
+<img alt="" class="pose-ch02 adam-photo-ch02" src="${images1[3]}"/>
+</div>
+<!-- Ali : casquette, à droite -->
+<div class="personnage-ch02 ali-ch02">
+<img alt="Ali, avec une casquette" class="pose-ch02 ali-regarde-ch02" src="${images1[4]}"/>
+<img alt="" class="pose-ch02 ali-interoge-ch02" src="${images1[5]}"/>
+</div>
+<!-- Flash de la caméra -->
+<div class="flash-ch02"></div>
+<p class="clic-ch02">CLIC !</p>
+</div>
+<!-- Dialogues de la scène 1 -->
+<div class="dialogue dialogue-ch02 dialogue-scene1-ch02">
+<img alt="" class="box-image" src="${images1[6]}"/>
+<div class="replique replique-scene1-ch02">
+<span class="nom-ch02">${chapter.texte[0][0].nom}</span>
+<p class="texte-ch02">${chapter.texte[0][0].texte}</p>
+</div>
+<div class="replique replique-scene1-ch02">
+<span class="nom-ch02">${chapter.texte[0][1].nom}</span>
+<p class="texte-ch02">${chapter.texte[0][1].texte}</p>
+</div>
+<div class="replique replique-scene1-ch02">
+<span class="nom-ch02">${chapter.texte[0][2].nom}</span>
+<p class="texte-ch02">${chapter.texte[0][2].texte}</p>
+</div>
+<div class="replique replique-scene1-ch02">
+<span class="nom-ch02">${chapter.texte[0][3].nom}</span>
+<p class="texte-ch02">${chapter.texte[0][3].texte}</p>
+</div>
+<div class="replique replique-scene1-ch02">
+<span class="nom-ch02">${chapter.texte[0][4].nom}</span>
+<p class="texte-ch02">${chapter.texte[0][4].texte}</p>
+</div>
+<div class="replique replique-scene1-ch02">
+<span class="nom-ch02">${chapter.texte[0][5].nom}</span>
+<p class="texte-ch02">${chapter.texte[0][5].texte}</p>
+</div>
+</div>
+<!-- L'écran devient noir à la fin, pour la transition -->
+<div class="voile-ch02 voile-scene1-ch02"></div>
+</div>
+
+
+<!-- SCÈNE 2 DU CHAPITRE 2 : les photos (scène 4 du storyboard) -->
+
+
+<div class="scene scene-photos-ch02">
+<div class="images images-photos-ch02">
+<!-- Exactement la même image, même position -->
+<img alt="" class="calque fond fond-couloir-ch02" src="${images2[0]}"/>
+<!-- Adam avec ses tresses, à gauche -->
+<div class="perso-photo-ch02 adam-photo-scene4">
+<img alt="Adam regarde la photo au centre" src="${images2[1]}"/>
+</div>
+<!-- Ali avec sa casquette, à droite -->
+<div class="perso-photo-ch02 ali-photo-scene4">
+<img alt="Ali regarde la photo au centre avec inquiétude" src="${images2[2]}"/>
+</div>
+<!-- Le cadre Polaroid ne bouge pas, les images changent dedans -->
+<div class="polaroid-ch02">
+<img alt="Monstre loin dans le couloir" class="photo-monstre-ch02 photo-loin-ch02" src="${images2[3]}"/>
+<img alt="Monstre plus proche" class="photo-monstre-ch02 photo-milieu-ch02" src="${images2[4]}"/>
+<img alt="Monstre tout près" class="photo-monstre-ch02 photo-proche-ch02" src="${images2[5]}"/>
+<img alt="" class="cadre-polaroid-ch02" src="${images2[6]}"/>
+</div>
+</div>
+<!-- Dialogues de la scène 2 -->
+<div class="dialogue dialogue-ch02 dialogue-photos-ch02">
+<img alt="" class="box-image" src="${images2[7]}"/>
+<div class="replique replique-photo-ch02">
+<span class="nom-ch02">${chapter.texte[1][0].nom}</span>
+<p class="texte-ch02">${chapter.texte[1][0].texte}</p>
+</div>
+<div class="replique replique-photo-ch02">
+<span class="nom-ch02">${chapter.texte[1][1].nom}</span>
+<p class="texte-ch02">${chapter.texte[1][1].texte}</p>
+</div>
+</div>
+<!-- Noir au début de la scène 2 -->
+<div class="voile-ch02 voile-scene2-ch02"></div>
+</div>
+
+
+<!-- Quand les animations sont désactivées : on peut lire les 3 photos -->
+
+
+<div class="photos-fixes-ch02">
+<p>Sur les trois photos, le monstre se rapproche de plus en plus.</p>
+<img alt="Monstre loin" src="${images2[3]}"/>
+<img alt="Monstre plus proche" src="${images2[4]}"/>
+<img alt="Monstre très proche" src="${images2[5]}"/>
+</div>
+
+
+  `;
 }
 
 
@@ -17,11 +133,11 @@ export function animate(section) {
   mm.add("(prefers-reduced-motion: no-preference)", () => {
 
     // INTRO : le titre apparaît, puis disparaît au scroll
-    gsap.from(".intro-ch02 p", { opacity: 0, y: 20, duration: 1 });
-    gsap.to(".titre-intro-ch02", {
+    gsap.from(q(".intro-ch02 p"), { opacity: 0, y: 20, duration: 1 });
+    gsap.to(q(".titre-intro-ch02"), {
       opacity: 0,
       scrollTrigger: {
-        trigger: ".intro-ch02",
+        trigger: q(".intro-ch02")[0],
         start: "top top",
         end: "+=100%",
         pin: true,

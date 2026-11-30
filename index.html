@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -9,143 +10,43 @@
 </head>
 
 <body>
-  <div id="barre-progression" v-cloak>
-    <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
+
+  <!-- Navigateur de chapitres -->
+  <div id="navigation" v-cloak>
+    <nav class="chapitres-nav" aria-label="Navigation des chapitres">
+      <ol>
+        <li v-for="(chapter, index) in chapters" :key="chapter.id">
+
+          <!-- Lien vers le chapitre -->
+          <a :href="'#' + chapter.id"
+             :class="{ actif: index === activeChapterIndex }"
+             :aria-label="chapter.titre"
+             @click.prevent="goTo(chapter.id)">
+
+            {{ index + 1 }}.
+            <span class="nav-titre">{{ chapter.titre }}</span>
+
+          </a>
+        </li>
+      </ol>
+    </nav>
   </div>
-  <main id="recit">
 
-    <!-- Chapitre 1 : construit depuis data.json -->
-    <div id="emplacement-ch01"></div>
-
-    <!-- Écran noir : annonce du chapitre -->
-    <div class="intro-ch02">
-      <div class="titre-intro-ch02">
-        <p>CHAPITRE 2</p>
-        <h1>Les photographies</h1>
-      </div>
+  <!-- Barre de progression -->
+  <div id="barre-progression" v-cloak>
+    <div class="progression"
+         :style="{ transform: 'scaleX(' + progress + ')' }">
     </div>
+  </div>
 
-    <!-- Un seul chapitre avec ses deux scènes -->
-    <section class="chapitre" id="photographies">
-
-      <!-- SCÈNE 1 : dans le couloir -->
-      <div class="scene scene-ch02">
-        <div class="images images-ch02">
-          <!-- Même couloir pour les deux scènes -->
-          <img class="calque fond fond-couloir-ch02"
-               src="assets/images/ch-02/couloir_hopital-chapitre2.png" alt="Couloir de l'hôpital abandonné">
-
-          <!-- Adam : les trois images sont au même endroit -->
-          <div class="personnage-ch02 adam-ch02">
-            <img class="pose-ch02 adam-sans-ch02" src="assets/images/ch-02/adam-chapitre2_sanscamera.png" alt="Adam, avec des tresses">
-            <img class="pose-ch02 adam-camera-ch02" src="assets/images/ch-02/adam-chapitre2_camera.png" alt="">
-            <img class="pose-ch02 adam-photo-ch02" src="assets/images/ch-02/adam-chapitre2_regardephoto.png" alt="">
-          </div>
-
-          <!-- Ali : casquette, à droite -->
-          <div class="personnage-ch02 ali-ch02">
-            <img class="pose-ch02 ali-regarde-ch02" src="assets/images/ch-02/ali-chapitre2_regarde.png" alt="Ali, avec une casquette">
-            <img class="pose-ch02 ali-interoge-ch02" src="assets/images/ch-02/ali-chapitre2_interoge.png" alt="">
-          </div>
-
-          <!-- Flash de la caméra -->
-          <div class="flash-ch02"></div>
-          <p class="clic-ch02">CLIC !</p>
-        </div>
-
-        <!-- Dialogues de la scène 1 -->
-        <div class="dialogue dialogue-ch02 dialogue-scene1-ch02">
-          <img class="box-image" src="assets/images/ch-02/box-dialogue.png" alt="">
-          <div class="replique replique-scene1-ch02">
-            <span class="nom-ch02">Adam</span>
-            <p class="texte-ch02">Ce couloir n'en finit pas. Je vais prendre une photo avant qu'on avance, juste pour avoir une preuve qu'on est vraiment entrés ici.</p>
-          </div>
-          <div class="replique replique-scene1-ch02">
-            <span class="nom-ch02">Ali</span>
-            <p class="texte-ch02">Vas-y, mais fais vite. Il y a un drôle de bruit derrière cette porte, et la lumière n'arrête pas de trembler.</p>
-          </div>
-          <div class="replique replique-scene1-ch02">
-            <span class="nom-ch02">Adam</span>
-            <p class="texte-ch02">Bouge pas... Je veux cadrer jusqu'au fond. On dirait presque que quelque chose se tient dans l'ombre.</p>
-          </div>
-          <div class="replique replique-scene1-ch02">
-            <span class="nom-ch02">Ali</span>
-            <p class="texte-ch02">Tu l'as ? Regarde la photo. Moi, je n'ai rien vu bouger, mais j'ai senti un courant d'air juste à côté de nous.</p>
-          </div>
-          <div class="replique replique-scene1-ch02">
-            <span class="nom-ch02">Adam</span>
-            <p class="texte-ch02">Attends... Laisse-moi une seconde. Sur le papier, le fond du couloir n'a pas du tout la même apparence.</p>
-          </div>
-          <div class="replique replique-scene1-ch02">
-            <span class="nom-ch02">Ali</span>
-            <p class="texte-ch02">Qu'est-ce que tu racontes ? Montre-moi ça. Et surtout, ne reste pas planté ici.</p>
-          </div>
-        </div>
-        <!-- L'écran devient noir à la fin, pour la transition -->
-        <div class="voile-ch02 voile-scene1-ch02"></div>
-      </div>
-
-      <!-- SCÈNE 2 DU CHAPITRE 2 : les photos (scène 4 du storyboard) -->
-      <div class="scene scene-photos-ch02">
-        <div class="images images-photos-ch02">
-          <!-- Exactement la même image, même position -->
-          <img class="calque fond fond-couloir-ch02" src="assets/images/ch-02/couloir_hopital-chapitre2.png" alt="">
-
-          <!-- Adam avec ses tresses, à gauche -->
-          <div class="perso-photo-ch02 adam-photo-scene4">
-            <img src="assets/images/ch-02/adam_inquiet-chapitre2-scene2.png" alt="Adam regarde la photo au centre">
-          </div>
-          <!-- Ali avec sa casquette, à droite -->
-          <div class="perso-photo-ch02 ali-photo-scene4">
-            <img src="assets/images/ch-02/ali_inquiet-chapitre2-scene2.png" alt="Ali regarde la photo au centre avec inquiétude">
-          </div>
-
-          <!-- Le cadre Polaroid ne bouge pas, les images changent dedans -->
-          <div class="polaroid-ch02">
-            <img class="photo-monstre-ch02 photo-loin-ch02" src="assets/images/ch-02/monstre_loin-chapitre2-scene2.png" alt="Monstre loin dans le couloir">
-            <img class="photo-monstre-ch02 photo-milieu-ch02" src="assets/images/ch-02/monstre_proche-chapitre2-scene2.png" alt="Monstre plus proche">
-            <img class="photo-monstre-ch02 photo-proche-ch02" src="assets/images/ch-02/monstre_tresproche-chapitre2-scene2.png" alt="Monstre tout près">
-            <img class="cadre-polaroid-ch02" src="assets/images/ch-02/cadre_polaroid-chapitre2-scene2.png" alt="">
-          </div>
-        </div>
-
-        <!-- Dialogues de la scène 2 -->
-        <div class="dialogue dialogue-ch02 dialogue-photos-ch02">
-          <img class="box-image" src="assets/images/ch-02/box-dialogue.png" alt="">
-          <div class="replique replique-photo-ch02">
-            <span class="nom-ch02">Adam</span>
-            <p class="texte-ch02">Attends... Il était beaucoup plus loin sur la première photo ! Regarde celle-là... Il s'est rapproché.</p>
-          </div>
-          <div class="replique replique-photo-ch02">
-            <span class="nom-ch02">Ali</span>
-            <p class="texte-ch02">Mais... comment c'est possible ? On n'a vu personne avancer dans le couloir !</p>
-          </div>
-        </div>
-        <!-- Noir au début de la scène 2 -->
-        <div class="voile-ch02 voile-scene2-ch02"></div>
-      </div>
-
-      <!-- Quand les animations sont désactivées : on peut lire les 3 photos -->
-      <div class="photos-fixes-ch02">
-        <p>Sur les trois photos, le monstre se rapproche de plus en plus.</p>
-        <img src="assets/images/ch-02/monstre_loin-chapitre2-scene2.png" alt="Monstre loin">
-        <img src="assets/images/ch-02/monstre_proche-chapitre2-scene2.png" alt="Monstre plus proche">
-        <img src="assets/images/ch-02/monstre_tresproche-chapitre2-scene2.png" alt="Monstre très proche">
-      </div>
-    </section>
-
-    <!-- Chapitre 3 : construit depuis data.json -->
-    <div id="emplacement-ch03"></div>
-
-    <div id="chapitres-a-venir"></div>
-
-  </main>
+  <!-- Les chapitres sont ajoutés par main.js -->
+  <main id="recit"></main>
 
   <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 
   <!-- ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 
   <!-- Vue.js -->
   <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
@@ -154,5 +55,4 @@
   <script type="module" src="js/main.js"></script>
 
 </body>
-
 </html>
