@@ -262,8 +262,42 @@
     "numero": 5,
     "titre": "Le reflet interdit",
     "responsable": "Ali",
-    "texte": [],
-    "contenu": {}
+    "texte": [
+      [
+        {
+          "nom": "Ali",
+          "texte": "Adam, ne le quitte pas des yeux. Je crois que j’ai une idée pour le faire disparaître."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Et si on lui montrait son propre reflet ? Je vais essayer de le prendre en photo."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Regarde… c’est toi, sur cette photo."
+        },
+        {
+          "nom": "Ali",
+          "texte": "Adam ! Il a disparu… Ça a marché !"
+        }
+      ]
+    ],
+    "contenu": {
+      "scenes": [
+        {
+          "images": [
+            "assets/images/ch-05/bg-sans-monstre-chapitre-5.webp",
+            "assets/images/ch-05/bg-monstre-chapitre-5.webp",
+            "assets/images/ch-05/ali-chapitre-5.webp",
+            "assets/images/ch-05/ali-camera-transition-chapitre-5.webp",
+            "assets/images/ch-05/ali-camera-chapitre-5.webp",
+            "assets/images/ch-05/ali-photo-transition-chapitre-5.webp",
+            "assets/images/ch-05/ali-photo-chapitre-5.webp",
+            "assets/images/ch-01/box-dialogue.png"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "fuite",

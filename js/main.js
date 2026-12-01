@@ -20,18 +20,23 @@ const chapterModules = [
   ch01, ch02, ch03, ch04, ch05, ch06, ch07
 ];
 
+// Charge les données du JSON
+async function loadChapters() {
+  const response = await fetch("data/data.json");
+  return await response.json();
+}
+
 // Crée une section par chapitre
-function createChapter(chapter, module) {
+function createChapter(chapter, chapterModule) {
   return `<section class="chapitre" id="${chapter.id}">
-    ${module.createMedia(chapter)}
+    ${chapterModule.createMedia(chapter)}
   </section>`;
 }
 
 async function init() {
 
   // Récupère les données du JSON
-  const response = await fetch("data/data.json");
-  const chapters = await response.json();
+  const chapters = await loadChapters();
   const recit = document.querySelector("#recit");
 
   // Ajoute le HTML des chapitres
