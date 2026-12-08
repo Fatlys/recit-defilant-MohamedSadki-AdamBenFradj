@@ -38,7 +38,7 @@ export function createMedia(chapter) {
 </div>
 <!-- Dialogues de la scène 1 -->
 <div class="dialogue dialogue-ch02 dialogue-scene1-ch02">
-<img alt="" class="box-image" src="${images1[6]}"/>
+<img alt="Cadre de dialogue" class="box-image" src="${images1[6]}"/>
 <div class="replique replique-scene1-ch02">
 <span class="nom-ch02">${chapter.texte[0][0].nom}</span>
 <p class="texte-ch02">${chapter.texte[0][0].texte}</p>
@@ -94,7 +94,7 @@ export function createMedia(chapter) {
 </div>
 <!-- Dialogues de la scène 2 -->
 <div class="dialogue dialogue-ch02 dialogue-photos-ch02">
-<img alt="" class="box-image" src="${images2[7]}"/>
+<img alt="Cadre de dialogue" class="box-image" src="${images2[7]}"/>
 <div class="replique replique-photo-ch02">
 <span class="nom-ch02">${chapter.texte[1][0].nom}</span>
 <p class="texte-ch02">${chapter.texte[1][0].texte}</p>
