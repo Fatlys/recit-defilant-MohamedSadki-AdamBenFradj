@@ -19,7 +19,7 @@ export function createMedia(chapter) {
         <img class="calque main-ch04" src="${images1[2]}" alt="Main qui récupère la cassette">
       </div>
       <div class="dialogue dialogue-recit">
-      <img class="box-image" src="${images1[3]}" alt="">
+      <img class="box-image" src="${images1[3]}" alt="Cadre de dialogue">
       ${chapter.texte[0].map((replique) => `
         <div class="replique">
           <span class="nom">${replique.nom}</span>
@@ -55,7 +55,7 @@ export function createMedia(chapter) {
           </div>
         </div>
       <div class="dialogue dialogue-recit">
-      <img class="box-image" src="${images2[6]}" alt="">
+      <img class="box-image" src="${images2[6]}" alt="Cadre de dialogue">
       ${chapter.texte[1].map((replique) => `
         <div class="replique">
           <span class="nom">${replique.nom}</span>

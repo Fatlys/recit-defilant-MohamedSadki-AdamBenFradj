@@ -16,7 +16,9 @@
   display: grid; place-content: center; text-align: center;
   padding: 1.5rem; opacity: 0; font-family: "Courier New", monospace;
 }
-.fin-ch07 h2 { margin: 0; font-size: clamp(60px, 12vw, 150px); letter-spacing: 0.14em; }
+.fin-ch07 h2 { margin: 0; font-size: clamp(24px, 5vw, 64px); }
+.meteo-ch07 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 5vw, 64px); }
+.meteo-ch07 span, .source-ch07 { font-size: clamp(12px, 1.5vw, 16px); color: #ccc; }
 .fin-ch07 p { font-size: clamp(16px, 2.2vw, 28px); max-width: 650px; margin: 1.5rem auto; }
 
 /* TÉLÉPHONE */

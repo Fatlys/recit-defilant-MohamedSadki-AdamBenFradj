@@ -20,7 +20,7 @@ export function createMedia(chapter) {
         </div>
       </div>
       <div class="dialogue dialogue-recit">
-      <img class="box-image" src="${images[4]}" alt="">
+      <img class="box-image" src="${images[4]}" alt="Cadre de dialogue">
       ${chapter.texte[0].map((replique) => `
         <div class="replique">
           <span class="nom">${replique.nom}</span>
@@ -30,13 +30,19 @@ export function createMedia(chapter) {
       <div class="voile-recit voile-fin-recit"></div>
       <!-- Écran final -->
       <div class="fin-ch07">
-        <h2>FIN</h2>
-        <p>${chapter.contenu.fin}</p>
+        <p>Ils avaient quitté l'hôpital.</p>
+        <div class="meteo-ch07">
+          <div><h2 class="temperature-ch07">—</h2><span>Température extérieure</span></div>
+          <div><h2 class="visibilite-ch07">—</h2><span>Visibilité extérieure</span></div>
+        </div>
+        <p>Mais l'hôpital ne les avait pas oubliés.</p>
+        <small class="source-ch07">Source : Open-Meteo — Laval</small>
       </div>
     </div>`;
 }
 
 export function animate(section) {
+  observeWeather(section);
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     const scene = section.querySelector("#scene1-ch07");
@@ -78,9 +84,9 @@ export function animate(section) {
     tl.to(scene.querySelector(".hopital-ch07"), { scale: 1.8, duration: 1.7, ease: "none" })
       .to(scene.querySelector(".adam-ch07"), { opacity: 0, duration: 1 }, "<")
       .to(scene.querySelector(".ali-ch07"), { opacity: 0, duration: 1 }, "<")
-      .to(scene.querySelector(".voile-fin-recit"), { opacity: 1, duration: 1 })
-      .to(scene.querySelector(".fin-ch07"), { opacity: 1, duration: 1.1 })
-      // Laisse le mot FIN visible à la fin du récit
+      .set(scene.querySelector(".voile-fin-recit"), { opacity: 1 })
+      .set(scene.querySelector(".fin-ch07"), { opacity: 1 })
+      // Laisse la météo visible à la fin du récit
       .to(scene.querySelector(".fin-ch07"), { opacity: 1, duration: 1.5 });
   });
 }
@@ -104,4 +110,41 @@ function showReply(tl, scene, index, personnage) {
     .to(reply, { opacity: 0, duration: 0.25, ease: "none" })
     .to(box, { opacity: 0, duration: 0.25, ease: "none" }, "<")
     .to(personnage, { scale: 1, duration: 0.25 }, "<");
+}
+
+// API météo : température et visibilité à Laval
+const WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
+  + "?latitude=45.6066&longitude=-73.7124"
+  + "&current=temperature_2m,visibility&timezone=America%2FToronto";
+
+async function loadWeather() {
+  const response = await fetch(WEATHER_URL);
+  if (!response.ok) {
+    throw new Error("Météo introuvable (" + response.status + ")");
+  }
+  const data = await response.json();
+  console.log(data);
+  return data.current;
+}
+
+// Charge les données quand le chapitre approche
+function observeWeather(section) {
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      observer.disconnect();
+      showWeather(section);
+    }
+  }, { rootMargin: "300px" });
+  observer.observe(section);
+}
+
+async function showWeather(section) {
+  try {
+    const weather = await loadWeather();
+    section.querySelector(".temperature-ch07").textContent = weather.temperature_2m + " °C";
+    section.querySelector(".visibilite-ch07").textContent = weather.visibility + " m";
+  } catch (error) {
+    console.error(error);
+    section.querySelector(".source-ch07").textContent = "Open-Meteo — Données indisponibles";
+  }
 }

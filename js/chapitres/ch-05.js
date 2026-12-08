@@ -23,7 +23,7 @@ export function createMedia(chapter) {
         <div class="flash-ch05"></div>
       </div>
       <div class="dialogue dialogue-recit dialogue-ch05">
-        <img class="box-image" src="${images[7]}" alt="">
+        <img class="box-image" src="${images[7]}" alt="Cadre de dialogue">
         ${chapter.texte[0].map((replique) => `
           <div class="replique">
             <span class="nom">${replique.nom}</span>

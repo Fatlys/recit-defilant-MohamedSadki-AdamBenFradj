@@ -32,7 +32,7 @@ export function createMedia(chapter) {
 </div>
 <!-- Boîte de dialogue -->
 <div class="dialogue dialogue-ch01">
-<img alt="" class="box-image box-image-ch01" src="${chapter.contenu.scenes[0].images[7]}"/>
+<img alt="Cadre de dialogue" class="box-image box-image-ch01" src="${chapter.contenu.scenes[0].images[7]}"/>
 <!-- Dialogue 1 -->
 <div class="replique replique-ch01">
 <span class="nom nom-ch01">${chapter.texte[0][0].nom}</span>
@@ -73,7 +73,7 @@ export function createMedia(chapter) {
 </div>
 <!-- Boîte de dialogue -->
 <div class="dialogue dialogue-scene2">
-<img alt="" class="box-image" src="${chapter.contenu.scenes[1].images[3]}"/>
+<img alt="Cadre de dialogue" class="box-image" src="${chapter.contenu.scenes[1].images[3]}"/>
 <!-- Ali parle -->
 <div class="replique replique-scene2">
 <span class="nom">${chapter.texte[1][0].nom}</span>

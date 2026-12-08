@@ -17,7 +17,7 @@ export function createMedia(chapter) {
         <img class="calque ali-course-ch06" src="${images[3]}" alt="Ali court derrière Adam">
       </div>
       <div class="dialogue dialogue-recit">
-      <img class="box-image" src="${images[4]}" alt="">
+      <img class="box-image" src="${images[4]}" alt="Cadre de dialogue">
       ${chapter.texte[0].map((replique) => `
         <div class="replique">
           <span class="nom">${replique.nom}</span>
