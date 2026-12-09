@@ -24,7 +24,22 @@
   z-index: 5;
   pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  #scene-ch05 .base-ch05, #scene-ch05 .monstre-ch05 { opacity: 0; }
-  #scene-ch05 .photo-ch05 { opacity: 1; }
+
+
+/* TÉLÉPHONE UNIQUEMENT */
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  /* Décor plein écran */
+  #scene-ch05 .images { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; margin-bottom: 0; }
+
+  /* Décor et monstre avec le même cadrage */
+  #scene-ch05 .fond { object-position: 65% center; }
+
+  /* Ali dans toutes ses poses */
+  .ali-ch05 { width: 140%; left: -25%; bottom: 17%; }
+
+  /* Boîte de dialogue */
+  #scene-ch05 .dialogue { width: 94%; height: 180px; bottom: 2%; background: #101010; border: 2px solid #bbb; aspect-ratio: auto; }
+  #scene-ch05 .box-image { display: none; }
+  #scene-ch05 .nom { top: -16px; left: 4%; width: 38%; height: auto; padding: 5px; background: #101010; border: 2px solid #bbb; font-size: 14px; }
+  #scene-ch05 .texte { top: 28%; font-size: 14px; line-height: 1.25; }
 }
