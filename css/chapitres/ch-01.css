@@ -116,3 +116,34 @@
 .dialogue-scene2 {
   opacity: 0;
 }
+
+
+/* TÉLÉPHONE UNIQUEMENT */
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  /* titres sur téléphone */
+  .intro-ch01 p { font-size: 26px; }
+  .intro-ch01 h1 { font-size: 36px; }
+
+  /* Scene 1 : décor plein écran */
+  #scene1-ch01 .images { height: 100%; max-height: none; aspect-ratio: auto; margin-bottom: 0; }
+  .hopital-ch01 { width: 155%; left: -27.5%; bottom: 25%; }
+  .arbre-gauche-ch01 { width: 85%; left: -10%; bottom: 7%; }
+  .arbre-droit-ch01 { width: 85%; right: -10%; bottom: 7%; }
+
+  /* Personnages de la scene 1 */
+  .adam-ch01 { width: 95%; right: -20%; bottom: 17%; }
+  .ali-ch01 { width: 85%; left: -20%; bottom: 17%; }
+
+  /* Scene 2 : décor plein écran */
+  #scene2-ch01 .images { height: 100%; max-height: none; aspect-ratio: auto; }
+
+  /* Personnages de la scene 2 */
+  .ali-scene2 { width: 85%; left: -17%; bottom: 17%; }
+  .adam-scene2 { width: 85%; right: -17%; bottom: 17%; }
+
+  /* Boite de dialogue */
+  #hopital-oublie .dialogue { width: 94%; height: 180px; bottom: 2%; background: #101010; border: 2px solid #bbb; aspect-ratio: auto; }
+  #hopital-oublie .box-image { display: none; }
+  #hopital-oublie .nom { top: -16px; left: 4%; width: 38%; height: auto; padding: 5px; background: #101010; border: 2px solid #bbb; font-size: 14px; }
+  #hopital-oublie .texte { top: 28%; font-size: 14px; line-height: 1.25; }
+}

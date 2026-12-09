@@ -132,6 +132,8 @@ export function animate(section) {
       }
     });
 
+    
+
     // L'hôpital monte
     tl.from(q(".hopital-ch01"), {
       yPercent: 85,
@@ -202,9 +204,14 @@ export function animate(section) {
           opacity: 0,
           duration: 0.35,
           ease: "none"
+
+        
         });
+        
       }
     });
+
+    
 
 
     // SCÈNE 2
