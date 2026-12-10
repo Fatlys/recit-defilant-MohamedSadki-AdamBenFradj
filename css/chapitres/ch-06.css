@@ -1,14 +1,79 @@
-/* CHAPITRE 6 : PC + téléphone */
+/* Monstre derrière les personnages */
+.monstre-ch06 {
+  height: 32%;
+  left: 63%;
+  bottom: 33%;
+  z-index: 2;
+  transform-origin: center bottom;
+}
 
-/* Le monstre reste loin derrière les deux amis */
-.monstre-ch06 { height: 32%; left: 63%; bottom: 33%; z-index: 2; transform-origin: center bottom; }
+/* Adam court vers la droite */
+.adam-course-ch06 {
+  height: 64%;
+  right: 17%;
+  bottom: 4%;
+  z-index: 4;
+}
 
-/* Les deux personnages courent vers la droite */
-.adam-course-ch06 { height: 64%; right: 17%; bottom: 4%; z-index: 4; }
-.ali-course-ch06 { height: 60%; left: 10%; bottom: 4%; z-index: 3; }
+/* Ali court vers la droite */
+.ali-course-ch06 {
+  height: 60%;
+  left: 10%;
+  bottom: 4%;
+  z-index: 3;
+}
 
-/* TÉLÉPHONE : un peu plus de place entre les deux */
-@media (max-width: 650px) {
-  .adam-course-ch06 { height: 61%; right: 14%; }
-  .ali-course-ch06 { height: 57%; left: 6%; }
+/* PC UNIQUEMENT */
+@media (min-width: 651px) and (prefers-reduced-motion: no-preference) {
+  /* Décor plein écran */
+  #scene1-ch06 .images {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  /* Adam et Ali plus proches du sol */
+  .adam-course-ch06 { height: 65%; right: 22%; bottom: 8%; }
+  .ali-course-ch06 { height: 61%; left: 22%; bottom: 8%; }
+}
+
+/* TÉLÉPHONE UNIQUEMENT */
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  /* Décor plein écran */
+  #scene1-ch06 .images {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    margin-bottom: 0;
+  }
+
+  /* Cadrage du couloir */
+  #scene1-ch06 .fond { object-position: 60% center; }
+
+  /* Monstre au fond du couloir */
+  .monstre-ch06 { height: 30%; left: 50%; margin-left: -5vh; bottom: 33%; }
+
+  /* Adam plus grand */
+  .adam-course-ch06 {
+    width: 50%;
+    height: auto;
+    right: 13%;
+    bottom: 21%;
+  }
+
+  /* Ali plus grand */
+  .ali-course-ch06 {
+    width: 50%;
+    height: auto;
+    left: 2%;
+    bottom: 21%;
+  }
+
+  /* Boîte de dialogue sur téléphone */
+  #scene1-ch06 .dialogue { width: 94%; height: 180px; bottom: 2%; background: #101010; border: 2px solid #bbb; aspect-ratio: auto; }
+  #scene1-ch06 .box-image { display: none; }
+  #scene1-ch06 .nom { top: -16px; left: 4%; width: 38%; height: auto; padding: 5px; background: #101010; border: 2px solid #bbb; font-size: 14px; }
+  #scene1-ch06 .texte { top: 28%; font-size: 14px; line-height: 1.25; }
 }

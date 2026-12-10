@@ -1,7 +1,3 @@
-/* ANIMATIONS DU CHAPITRE 2 */
-
-// Appelée par main.js pendant la construction de la section.
-// Retourne le HTML du média de ce chapitre.
 export function createMedia(chapter) {
   const images1 = chapter.contenu.scenes[0].images;
   const images2 = chapter.contenu.scenes[1].images;
@@ -223,7 +219,7 @@ export function animate(section) {
 
     // Le voile noir disparaît
     tl2.to(q(".voile-scene2-ch02"), { opacity: 0, duration: 1 })
-      // Adam et Ali apparaissent (les bonnes images)
+      // Adam et Ali apparaissent 
       .from(q(".adam-photo-scene4"), { yPercent: 60, opacity: 0, duration: 0.9 })
       .from(q(".ali-photo-scene4"), { yPercent: 60, opacity: 0, duration: 0.9 }, "<")
       // Polaroid au centre
