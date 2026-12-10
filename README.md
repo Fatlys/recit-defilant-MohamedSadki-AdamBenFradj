@@ -8,5 +8,5 @@ https://fatlys.github.io/recit-defilant-MohamedSadki-AdamBenFradj/
 
 ## Crédits des médias
 
-| `tous les médias dans le projet` | tous les chapitres (1 à 7) | ChatGPT | Généré par IA | Licence OpenAI | Découpé en 3 calques | Non modifié
+| `tous les médias dans le projet` | tous les chapitres (1 à 7) | ChatGPT | Généré par IA | Licence OpenAI | Non modifié
 
