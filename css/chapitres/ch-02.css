@@ -1,29 +1,23 @@
-/* Adaptation aux styles communs du projet */
-/* Chapitre 2 : même police que son test original */
+/* Police du chapitre */
 .intro-ch02, #photographies {
   font-family: system-ui, sans-serif;
   color: white;
 }
 
-/* Chapitre 2 : les décors remplissent tout l'écran */
+/* Décors plein écran */
 .scene-ch02, .scene-photos-ch02 { display: block; }
 .images-ch02, .images-photos-ch02 {
+  width: 100%;
   height: 100%;
   max-height: none;
   aspect-ratio: auto;
 }
 .fond-couloir-ch02 { inset: 0; object-position: center; }
 
-/* Chapitre 2 : taille de sa boîte de dialogue */
-.dialogue-ch02 { width: 94%; max-width: 1050px; aspect-ratio: auto; }
-.dialogue-ch02 .box-image { display: block; height: auto; }
-
-/* CHAPITRE 2 */
-
-/* PC + TÉLÉPHONE : écran noir du titre */
+/* Écran noir du titre */
 .intro-ch02 {
   height: 100vh;
-  background: #000;
+  background: black;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,21 +26,19 @@
   color: white;
 }
 
-/* Numéro du chapitre */
+/* Numéro et titre du chapitre */
 .intro-ch02 p { font-size: 40px; letter-spacing: 5px; color: #aaa; }
-
-/* Grand titre */
 .intro-ch02 h1 { font-size: clamp(45px, 7vw, 90px); font-weight: normal; }
 
-/* Les deux scènes ont le même noir derrière les images */
-#photographies, .scene-ch02, .scene-photos-ch02 { background: #000; }
+/* Fond noir derrière les images */
+#photographies, .scene-ch02, .scene-photos-ch02 { background: black; }
 
-/* SCÈNE 1 - personnages plus petits */
-.personnage-ch02 { position: absolute; bottom: -4%; transform-origin: center bottom; }
-.adam-ch02 { left: 10%; height: 66%; width: 30%; z-index: 2; }
-.ali-ch02 { right: 10%; height: 64%; width: 30%; z-index: 3; }
+/* SCÈNE 1 : taille et position des personnages */
+.personnage-ch02 { position: absolute; bottom: 0; transform-origin: center bottom; }
+.adam-ch02 { left: 20%; height: 68%; width: 30%; z-index: 2; }
+.ali-ch02 { right: 20%; height: 66%; width: 30%; z-index: 3; }
 
-/* Les poses restent superposées */
+/* Les poses sont superposées */
 .pose-ch02 {
   position: absolute;
   height: 100%;
@@ -60,7 +52,8 @@
 
 /* Flash de l'appareil photo */
 .flash-ch02 { position: absolute; inset: 0; background: white; opacity: 0; z-index: 5; }
-/* Le CLIC a une écriture de vieux jeu vidéo */
+
+/* Texte CLIC */
 .clic-ch02 {
   position: absolute;
   top: 24%;
@@ -72,15 +65,15 @@
   font-weight: bold;
   letter-spacing: 5px;
   color: #f5eee0;
-  text-shadow: 3px 3px #000;
   opacity: 0;
   z-index: 6;
 }
 
-/* BOÎTE DE DIALOGUE - les deux scènes */
-.dialogue-ch02 { opacity: 0; }
+/* Boîte de dialogue */
+.dialogue-ch02 { width: 94%; max-width: 1050px; aspect-ratio: auto; opacity: 0; }
+.dialogue-ch02 .box-image { display: block; height: auto; }
 
-/* Nom dans la petite case au-dessus */
+/* Nom du personnage */
 .nom-ch02 {
   position: absolute;
   left: 5%;
@@ -93,7 +86,7 @@
   font-weight: bold;
 }
 
-/* Texte dans la grande case */
+/* Texte du dialogue */
 .texte-ch02 {
   position: absolute;
   top: 58%;
@@ -104,34 +97,35 @@
   line-height: 1.35;
 }
 
-/* NOIR ENTRE LES SCÈNES */
-.voile-ch02 { position: absolute; inset: 0; background: #000; z-index: 20; pointer-events: none; }
+/* Écran noir entre les scènes */
+.voile-ch02 { position: absolute; inset: 0; background: black; z-index: 20; pointer-events: none; }
 .voile-scene1-ch02 { opacity: 0; }
 .voile-scene2-ch02 { opacity: 1; }
 
-/* SCÈNE 2 - personnages plus petits sur les côtés */
+/* SCÈNE 2 : taille et position des personnages */
 .perso-photo-ch02 {
   position: absolute;
   width: 30%;
-  bottom: -4%;
+  max-width: 55vh;
+  bottom: 0;
   z-index: 2;
   transform-origin: center bottom;
 }
-.adam-photo-scene4 { left: -3%; }
-.ali-photo-scene4 { right: -3%; }
+.adam-photo-scene4 { left: 15%; }
+.ali-photo-scene4 { right: 15%; }
 
-/* SCÈNE 2 : les deux regardent la photo au centre */
-/* On retourne seulement les images, pas leur animation GSAP */
+/* Retourne les images des personnages */
 .perso-photo-ch02 img {
   display: block;
   width: 100%;
   transform: scaleX(-1);
 }
 
-/* Le Polaroid est au milieu et reste fixe */
+/* Polaroid au centre */
 .polaroid-ch02 {
   position: absolute;
-  width: min(34vw, 410px);
+  width: 34vw;
+  max-width: 410px;
   aspect-ratio: 1;
   top: 5%;
   left: 50%;
@@ -140,7 +134,7 @@
   opacity: 0;
 }
 
-/* Les 3 images sont exactement au même endroit */
+/* Les trois photos sont superposées */
 .photo-monstre-ch02 {
   position: absolute;
   top: 11.5%;
@@ -152,36 +146,40 @@
 }
 .photo-loin-ch02 { opacity: 1; }
 
-/* Le cadre passe devant les photographies */
+/* Cadre du Polaroid */
 .cadre-polaroid-ch02 { position: absolute; width: 100%; height: 100%; }
-
-/* Les trois photos en bas ne servent que si les animations sont réduites */
 .photos-fixes-ch02 { display: none; }
 
 /* TÉLÉPHONE UNIQUEMENT */
-@media (max-width: 650px) {
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  /* Titres sur téléphone */
+  .intro-ch02 p { font-size: 26px; }
+  .intro-ch02 h1 { font-size: 36px; }
+
   /* Personnages de la scène 1 */
-  .adam-ch02 { height: 55%; width: 50%; left: -9%; }
-  .ali-ch02 { height: 51%; width: 50%; right: -9%; }
+  .adam-ch02 { height: 62%; width: 54%; left: 0; bottom: 17%; }
+  .ali-ch02 { height: 60%; width: 54%; right: 0; bottom: 17%; }
 
-  /* Personnages de la scène 2 */
-  .perso-photo-ch02 { width: 50%; bottom: 7%; }
-  .adam-photo-scene4 { left: -18%; }
-  .ali-photo-scene4 { right: -18%; }
+  /* Garde les proportions des personnages */
+  .pose-ch02 { width: auto; height: auto; max-width: 100%; max-height: 100%; }
 
-  /* Polaroid plus grand pour le lire */
-  .polaroid-ch02 { width: 62%; top: 11%; }
+  /* Personnages de la scène 2 plus grands et plus hauts */
+  .perso-photo-ch02 { width: 62%; max-width: none; bottom: 21%; }
+  .adam-photo-scene4 { left: -4%; }
+  .ali-photo-scene4 { right: -4%; }
 
-  /* Boîte plus haute sur téléphone */
+  /* Polaroid au-dessus des personnages */
+  .polaroid-ch02 { width: 75%; top: 12%; }
+
+  /* Boîte de dialogue sur téléphone */
   .dialogue-ch02 { width: 94%; height: 180px; bottom: 2%; background: #101010; border: 2px solid #bbb; }
   .dialogue-ch02 .box-image { display: none; }
   .nom-ch02 { top: -16px; left: 4%; width: 38%; height: auto; padding: 5px; background: #101010; border: 2px solid #bbb; font-size: 14px; }
   .texte-ch02 { top: 28%; font-size: 14px; line-height: 1.25; }
 }
 
-/* ACCESSIBILITÉ : si les mouvements sont désactivés */
+/* ACCESSIBILITÉ : mouvement réduit */
 @media (prefers-reduced-motion: reduce) {
-  /* Les scènes et les textes restent lisibles */
   .scene-ch02, .scene-photos-ch02 { height: auto; overflow: visible; }
   .images-ch02, .images-photos-ch02 { height: 70vh; }
   .dialogue-ch02 { position: relative; left: auto; bottom: auto; transform: none; width: 94%; height: auto; margin: 1rem auto; padding: 1rem; border: 2px solid #bbb; background: #101010; opacity: 1; }

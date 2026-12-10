@@ -1,32 +1,110 @@
-/* CHAPITRE 7 : PC + téléphone */
-
-/* Le zoom est centré sur la fenêtre éclairée */
+/* Le zoom est centré sur la fenêtre */
 .hopital-ch07 { transform-origin: 67% 33%; }
-/* La grille est une image séparée, devant l'hôpital */
+
+/* Grille devant l'hôpital */
 .cloture-ch07 { width: 100%; bottom: 0; left: 0; z-index: 2; }
-/* Les personnages restent devant la grille */
+
+/* Adam devant la grille */
 .adam-ch07 { height: 65%; left: 6%; bottom: -9%; z-index: 3; }
-/* On retourne seulement l'image, pas le calque animé par GSAP */
+
+/* Ali devant la grille */
 .ali-ch07 { height: 63%; aspect-ratio: 1086 / 1448; right: 6%; bottom: -9%; z-index: 3; }
+
+/* Retourne l'image d'Ali */
 .ali-ch07 img { display: block; width: 100%; height: 100%; transform: scaleX(-1); }
 
-/* Écran final : écriture de jeu vidéo déjà utilisée au chapitre 2 */
+/* Écran final avec la météo */
 .fin-ch07 {
-  position: absolute; inset: 0; z-index: 21; background: black;
-  display: grid; place-content: center; text-align: center;
-  padding: 1.5rem; opacity: 0; font-family: "Courier New", monospace;
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+  background: black;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  opacity: 0;
+  font-family: "Courier New", monospace;
 }
+
+/* Chiffres de la météo */
 .fin-ch07 h2 { margin: 0; font-size: clamp(24px, 5vw, 64px); }
+
+/* Température et visibilité côte à côte */
 .meteo-ch07 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 5vw, 64px); }
+
+/* Noms des données et source */
 .meteo-ch07 span, .source-ch07 { font-size: clamp(12px, 1.5vw, 16px); color: #ccc; }
+
+/* Texte de fin */
 .fin-ch07 p { font-size: clamp(16px, 2.2vw, 28px); max-width: 650px; margin: 1.5rem auto; }
 
-/* TÉLÉPHONE */
-@media (max-width: 650px) {
-  .adam-ch07 { height: 64%; left: 3%; }
-  .ali-ch07 { height: 63%; right: 3%; }
+/* PC UNIQUEMENT */
+@media (min-width: 651px) and (prefers-reduced-motion: no-preference) {
+  /* Hôpital plein écran */
+  #scene1-ch07 .images {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  /* Adam devant la grille */
+  .adam-ch07 {
+    height: 68vh;
+    left: 22%;
+    top: 50%;
+    margin-top: -18vh;
+    bottom: auto;
+  }
+
+  /* Ali devant la grille */
+  .ali-ch07 {
+    height: 66vh;
+    right: 22%;
+    top: 50%;
+    margin-top: -16vh;
+    bottom: auto;
+  }
 }
-/* Sans animation, la fin reste visible après les dialogues */
+
+/* TÉLÉPHONE UNIQUEMENT */
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  /* Décor plein écran */
+  #scene1-ch07 .images { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; margin-bottom: 0; }
+
+  /* Garde la fenêtre visible */
+  .hopital-ch07 { object-position: 67% center; }
+
+  /* Grille devant l'hôpital */
+  .cloture-ch07 { width: 240%; left: -70%; bottom: 0; }
+
+  /* Adam et Ali bien centrés */
+  .adam-ch07 { width: 48%; height: auto; left: 0; bottom: 12%; }
+  .ali-ch07 { width: 48%; height: auto; right: 0; bottom: 12%; }
+
+  /* Boîte de dialogue sur téléphone */
+  #scene1-ch07 .dialogue { width: 94%; height: 180px; bottom: 2%; background: #101010; border: 2px solid #bbb; aspect-ratio: auto; }
+  #scene1-ch07 .box-image { display: none; }
+  #scene1-ch07 .nom { top: -16px; left: 4%; width: 38%; height: auto; padding: 5px; background: #101010; border: 2px solid #bbb; font-size: 14px; }
+  #scene1-ch07 .texte { top: 28%; font-size: 14px; line-height: 1.25; }
+}
+
+/* TÉLÉPHONE : écran final de la météo */
+@media (max-width: 650px) {
+  .fin-ch07 { padding: 20px; }
+  .fin-ch07 h2 { font-size: 32px; }
+  .fin-ch07 p { font-size: 18px; }
+  .meteo-ch07 { gap: 20px; }
+  .meteo-ch07 span, .source-ch07 { font-size: 12px; }
+}
+
+/* ACCESSIBILITÉ : mouvement réduit */
 @media (prefers-reduced-motion: reduce) {
   .fin-ch07 { position: relative; opacity: 1; min-height: 65vh; width: 100%; box-sizing: border-box; }
 }

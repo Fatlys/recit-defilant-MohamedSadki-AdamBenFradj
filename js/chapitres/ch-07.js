@@ -1,5 +1,3 @@
-/* CHAPITRE 7 — Le dernier regard */
-
 export function createMedia(chapter) {
   const images = chapter.contenu.scenes[0].images;
   return `
