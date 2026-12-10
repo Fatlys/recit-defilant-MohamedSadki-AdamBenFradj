@@ -1,5 +1,3 @@
-/* CHAPITRE 4 — L'enregistrement */
-
 // Construit les deux scènes avec les données du JSON
 export function createMedia(chapter) {
   const images1 = chapter.contenu.scenes[0].images;

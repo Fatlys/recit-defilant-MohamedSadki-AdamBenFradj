@@ -1,5 +1,3 @@
-/* CHAPITRE 6 — La fuite */
-
 export function createMedia(chapter) {
   const images = chapter.contenu.scenes[0].images;
   return `
