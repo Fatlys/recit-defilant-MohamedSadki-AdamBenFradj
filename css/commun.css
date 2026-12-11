@@ -88,7 +88,10 @@ body {
   line-height: 1.4;
 }
 
-/* Barre de progression — Ali */
+/* Cache la navigation avant le démarrage de Vue */
+[v-cloak] { display: none; }
+
+/* Barre de progression CSS — Ali */
 
 .progression {
   position: fixed;
@@ -100,8 +103,15 @@ body {
   z-index: 100;
   pointer-events: none;
   transform-origin: left;
-  animation: progression linear both;
-  animation-timeline: scroll();
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progression {
+    display: block;
+    animation: progression linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
 @keyframes progression {
