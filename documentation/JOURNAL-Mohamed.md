@@ -55,4 +55,48 @@ La principale difficulté était
 
 J'ai utiliser l'Ia pour ce Bloc la 
 
+# Question Bloc 3
+
+### 1: Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+
+J'ai terminé toutes les animations de mes chapitres 1 et 2 avec GSAP et ScrollTrigger.
+
+### 2: Quelle a été ma principale difficulté et comment je l'ai surmontée?
+
+Ma principale difficulté était de faire les animations de mes chapitres, mais vu que j'avais fait les exercices en cours, je m'en suis quand même bien sorti.
+
+### 3: Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+J'ai appris plus sur GSAP, notamment la différence entre `.to()` et `.from()` et comment utiliser une timeline pour enchaîner plusieurs animations.
+
+### 4: Quelle est ma prochaine étape concrète?
+
+Terminer les animations de mon dernier chapitre et faire ma barre de progression avec Vue.js.
+
+### 5: Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+
+J'ai utilisé l'IA pour générer les images de mes chapitres. 
+
+# Question Bloc 4
+
+### 1: Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+
+J'ai terminé les animations de mon chapitre 5 qui est mon dernier chapitre. J'ai aussi fait ma barre de progression avec Vue.js.
+
+### 2: Quelle a été ma principale difficulté et comment je l'ai surmontée?
+
+Ma principale difficulté était le Vue.js. Faire une barre de progression en CSS était assez simple puisque j'avais déjà fait l'exercice en cours, mais la faire avec Vue.js était un peu plus compliqué. J'ai donc regardé quelques tutoriels sur YouTube pour m'aider à mieux comprendre.
+
+### 3: Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+J'ai appris plus sur Vue.js et comment l'utiliser pour faire une barre de progression qui se met à jour selon le défilement de la page.
+
+### 4: Quelle est ma prochaine étape concrète?
+
+Implémenter mon API et faire quelques modifications dans mes chapitres.
+
+### 5: Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+
+J'ai encore utilisé l'IA pour générer mes images.
+
 
