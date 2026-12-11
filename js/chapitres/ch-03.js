@@ -89,7 +89,6 @@ export function animate(section) {
     gsap.from(".numero-ch03", {
       scale: 0.7,
       duration: 1.2,
-      ease: "power1.out",
       scrollTrigger: {
         trigger: scene1,
         start: "top center",

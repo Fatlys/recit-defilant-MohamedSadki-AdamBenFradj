@@ -31,7 +31,7 @@
 .fin-ch07 h2 { margin: 0; font-size: clamp(24px, 5vw, 64px); }
 
 /* Température et visibilité côte à côte */
-.meteo-ch07 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 5vw, 64px); }
+.meteo-ch07 { display: grid; grid-template-columns: 1fr ; gap: clamp(12px, 5vw, 64px); }
 
 /* Noms des données et source */
 .meteo-ch07 span, .source-ch07 { font-size: clamp(12px, 1.5vw, 16px); color: #ccc; }
