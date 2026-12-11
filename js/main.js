@@ -9,8 +9,7 @@ import * as ch05 from "./chapitres/ch-05.js";
 import * as ch06 from "./chapitres/ch-06.js";
 import * as ch07 from "./chapitres/ch-07.js";
 
-// Composants Vue.js
-import { createProgressBar } from "./progression.js";
+// Navigation Vue.js
 import { createNavigation } from "./navigation.js";
 
 // Active ScrollTrigger
@@ -55,9 +54,8 @@ async function init() {
   // Recalcule les positions des animations
   ScrollTrigger.refresh();
 
-  // Lance les composants Vue
+  // Lance la navigation Vue
   createNavigation(chapters);
-  createProgressBar();
 }
 
 init();
