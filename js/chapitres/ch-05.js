@@ -48,7 +48,7 @@ export function animate(section) {
     });
     const repliques = q(".replique");
 
-    // Ali arrive par le bas.
+    // Ali arrive par le bas
     tl.from(q(".ali-ch05"), { yPercent: 110, duration: 1.2, ease: "none" });
     tl.to(q(".dialogue-ch05"), { opacity: 1, duration: 0.3 });
     tl.to(repliques[0], { opacity: 1, duration: 0.3 })
@@ -58,7 +58,7 @@ export function animate(section) {
       .to(repliques[1], { opacity: 1, duration: 2 })
       .to(repliques[1], { opacity: 0, duration: 0.3 });
 
-    // Ali sort son appareil, puis prend une photo.
+    // Ali sortappareil et prend une photo
     tl.to(q(".base-ch05"), { opacity: 0, duration: 0.25 })
       .to(q(".camera-transition-ch05"), { opacity: 1, duration: 0.25 }, "<")
       .to(q(".camera-transition-ch05"), { opacity: 0, duration: 0.25 })
@@ -66,7 +66,7 @@ export function animate(section) {
       .to(q(".flash-ch05"), { opacity: 1, duration: 0.12 })
       .to(q(".flash-ch05"), { opacity: 0, duration: 0.35 });
 
-    // Ali sort la photo et la montre au monstre.
+    // Ali sortphoto et la montre au monstre
     tl.to(q(".camera-ch05"), { opacity: 0, duration: 0.25 })
       .to(q(".photo-transition-ch05"), { opacity: 1, duration: 0.25 }, "<")
       .to(q(".photo-transition-ch05"), { opacity: 0, duration: 0.25 })
@@ -75,7 +75,7 @@ export function animate(section) {
       .to(repliques[2], { opacity: 1, duration: 1.4 })
       .to(repliques[2], { opacity: 0, duration: 0.3 });
 
-    // Le fond vide apparaît sous le fond avec le monstre.
+    // Le fond vide apparaît sous le fond avec le monstre
     tl.to(q(".monstre-ch05"), { opacity: 0, duration: 1.2 })
       .to(repliques[3], { opacity: 1, duration: 0.3 })
       .to(repliques[3], { opacity: 1, duration: 2 });

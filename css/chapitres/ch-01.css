@@ -9,7 +9,7 @@
   background: black;
   color: white;
   display: flex;
-  flex-direction: column;
+  flex-direction: ron;
   justify-content: center;
   align-items: center;
   text-align: center;
@@ -83,7 +83,7 @@
   z-index: 5;
 }
 
-/* Boîte cachée au départ */
+/* Boite caché au départ */
 .dialogue-ch01 {
   opacity: 0;
 }

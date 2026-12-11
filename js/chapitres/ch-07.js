@@ -28,12 +28,11 @@ export function createMedia(chapter) {
       <div class="voile-recit voile-fin-recit"></div>
       <!-- Écran final -->
       <div class="fin-ch07">
-        <p>Ils avaient quitté l'hôpital.</p>
+        <p>Ils avaient quitté l’hôpital, qui leur avait laissé un froid dans le dos..</p>
         <div class="meteo-ch07">
           <div><h2 class="temperature-ch07">—</h2><span>Température extérieure</span></div>
-          <div><h2 class="visibilite-ch07">—</h2><span>Visibilité extérieure</span></div>
         </div>
-        <p>Mais l'hôpital ne les avait pas oubliés.</p>
+        <p>Mais était-ce vraiment la peur qui leur donnait des frissons….</p>
         <small class="source-ch07">Source : Open-Meteo — Laval</small>
       </div>
     </div>`;
@@ -110,10 +109,10 @@ function showReply(tl, scene, index, personnage) {
     .to(personnage, { scale: 1, duration: 0.25 }, "<");
 }
 
-// API météo : température et visibilité à Laval
+// API météo : température à Laval
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
   + "?latitude=45.6066&longitude=-73.7124"
-  + "&current=temperature_2m,visibility&timezone=America%2FToronto";
+  + "&current=temperature_2m&timezone=America%2FToronto";
 
 async function loadWeather() {
   const response = await fetch(WEATHER_URL);
@@ -140,7 +139,6 @@ async function showWeather(section) {
   try {
     const weather = await loadWeather();
     section.querySelector(".temperature-ch07").textContent = weather.temperature_2m + " °C";
-    section.querySelector(".visibilite-ch07").textContent = weather.visibility + " m";
   } catch (error) {
     console.error(error);
     section.querySelector(".source-ch07").textContent = "Open-Meteo — Données indisponibles";
