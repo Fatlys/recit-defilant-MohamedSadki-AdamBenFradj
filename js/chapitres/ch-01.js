@@ -92,19 +92,11 @@ export function createMedia(chapter) {
 
 export function animate(section) {
   const scene1 = section.querySelector("#scene1-ch01");
-
-  // Cherche les éléments de la scène 1
   const q = gsap.utils.selector(section);
-
-  // Vérifie les préférences d'animation
   const mm = gsap.matchMedia();
 
-  // Lance les animations si elles sont autorisées
   mm.add("(prefers-reduced-motion: no-preference)", () => {
 
-    // INTRODUCTION DU CHAPITRE 1
-
-    // Le titre disparaît avec le scroll
     gsap.to(".titre-intro-ch01", {
       opacity: 0,
       scrollTrigger: {
@@ -120,7 +112,7 @@ export function animate(section) {
 
     // SCENE 1
 
-    // Animation contrôlée par le scroll
+   
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: scene1,
@@ -134,42 +126,37 @@ export function animate(section) {
 
     
 
-    // L'hopital monte
+    // L'hopital 
     tl.from(q(".hopital-ch01"), {
       yPercent: 85,
       duration: 2,
       ease: "none"
     })
 
-    // arbre gauche arrive
     .from(q(".arbre-gauche-ch01"), {
       xPercent: -100,
       duration: 1.3,
       ease: "none"
     }, "-=0.3")
 
-    // arbre droit arrive en même temps
     .from(q(".arbre-droit-ch01"), {
       xPercent: 100,
       duration: 1.3,
       ease: "none"
     }, "<")
 
-    // Adam monte
     .from(q(".adam-ch01"), {
       yPercent: 115,
       duration: 1.2,
       ease: "none"
     }, "-=0.3")
 
-    // Ali monte
     .from(q(".ali-ch01"), {
       yPercent: 115,
       duration: 1.2,
       ease: "none"
     }, "-=0.3");
 
-    // Affiche la boite de dialogue
     tl.to(q(".dialogue-ch01"), {
       opacity: 1,
       duration: 0.35,
@@ -192,14 +179,12 @@ export function animate(section) {
       // Cache le dialogue sauf si cest le dernier
       if (index < repliques.length - 1) {
 
-        // Laisse le temps de lire
         tl.to(replique, {
           opacity: 1,
           duration: 1.6,
           ease: "none"
         })
 
-        // Cache le dialogue
         .to(replique, {
           opacity: 0,
           duration: 0.35,
@@ -216,10 +201,8 @@ export function animate(section) {
 
     // SCENE 2
 
-    // Cherche la scène 2
     const scene2 = document.querySelector("#scene2-ch01");
 
-    // Animation controlée par le scroll
     const tl2 = gsap.timeline({
       scrollTrigger: {
         trigger: scene2,
@@ -231,7 +214,6 @@ export function animate(section) {
       }
     });
 
-    // Ali et Adam montent en meme temps
     tl2.from(".ali-scene2", {
       yPercent: 115,
       duration: 1.2,
@@ -243,37 +225,30 @@ export function animate(section) {
       ease: "none"
     }, "<");
 
-    // Affiche la boite de dialogue
     tl2.to(".dialogue-scene2", {
       opacity: 1,
       duration: 0.35,
       ease: "none"
     });
 
-    // Récup les deux dialogues
     const dialogues2 = document.querySelectorAll(".replique-scene2");
 
-    // Affiche les dialogues un par un
     dialogues2.forEach((dialogue, index) => {
 
-      // Affiche le dialogue
       tl2.to(dialogue, {
         opacity: 1,
         duration: 0.35,
         ease: "none"
       });
 
-      // Cache le premier dialogue
       if (index === 0) {
 
-        // Laisse le temps de lire
         tl2.to(dialogue, {
           opacity: 1,
           duration: 1.6,
           ease: "none"
         })
 
-        // Cache le dialogue
         .to(dialogue, {
           opacity: 0,
           duration: 0.35,
