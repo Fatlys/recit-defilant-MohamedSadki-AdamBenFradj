@@ -13,6 +13,7 @@ export function createProgressBar() {
         const hauteur = document.documentElement.scrollHeight - window.innerHeight;
         // Calcule la progression entre 0 et 1
         this.progress = hauteur > 0 ? Math.min(1, Math.max(0, window.scrollY / hauteur)) : 0;
+        document.querySelector(".progression").style.transform = "scaleX(" + this.progress + ")";
       }
     },
     //  S'execute une fois Vue relié au HTML (détecte)
