@@ -88,10 +88,9 @@ body {
   line-height: 1.4;
 }
 
-/* Cache la navigation avant le démarrage de Vue */
-[v-cloak] { display: none; }
 
-/* Barre de progression CSS — Ali */
+
+/* Barre progression  */
 
 .progression {
   position: fixed;
@@ -101,9 +100,7 @@ body {
   height: 4px;
   background: #b91c2c;
   z-index: 100;
-  pointer-events: none;
   transform-origin: left;
-  display: none;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -118,6 +115,8 @@ body {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+
 
 /* INTRODUCTIONS COMMUNES */
 .intro-recit {
